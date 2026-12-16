@@ -379,7 +379,7 @@ label.opt.opt-in{display:inline-flex;margin:4px 8px 4px 0;min-width:58px}
   <div class="card">
     <h3>Write: What quiet place do you like?</h3>
     <p>I like ______ because it is ______.</p>
-    <p class="sub">You can use: forest, lake, hill, field, park, my room. <span class="zh inl" lang="zh-Hans">可以用 forest、lake、hill、field、park、my room。</span></p>
+    <p class="sub">You can use: the forest, the lake, the hill, the field, the park, my room. <span class="zh inl" lang="zh-Hans">可以用 the forest、the lake、the hill、the field、the park、my room。</span></p>
     <textarea id="likeW" style="min-height:70px" placeholder="I like..." aria-label="Your sentence · 你的句子"></textarea>
   </div>
   <div class="card">
@@ -403,7 +403,7 @@ label.opt.opt-in{display:inline-flex;margin:4px 8px 4px 0;min-width:58px}
   <div class="card">
     <h3>Think and talk · A <span class="zh inl" lang="zh-Hans">想一想，说一说</span></h3>
     <p>You are on a trip to a forest or a lake. What is one thing you do there? What is one thing you do not do? Why? <span class="zh inl" lang="zh-Hans">你去森林或湖边旅行。你会在那里做一件什么事？有什么事不做？为什么？</span></p>
-    <p class="sub">On a trip, I ______, because ______.</p>
+    <p class="sub">On a trip, I ______, because ______. I do not ______, because ______.</p>
     <p class="sub">Say it to your partner first. Then write it if you want. <span class="zh inl" lang="zh-Hans">先说给同桌听，想写再写下来。</span></p>
     <textarea id="opinion" style="min-height:80px" placeholder="On a trip, I..., because..." aria-label="Your idea for Read A · 你的想法"></textarea>
     <div class="fb" id="opFb" aria-live="polite"></div>
@@ -548,7 +548,7 @@ label.opt.opt-in{display:inline-flex;margin:4px 8px 4px 0;min-width:58px}
 <footer>
 Independent learning companion · Working title: Reading Fieldnotes · Sample v0.10 EN/ZH · Level 2 Unit 1 · Not an official National Geographic Learning product.
 <details><summary>Sources &amp; use · 来源与使用说明</summary>
-<p>Text: <a href="https://github.com/smilepat/china-reading-project/blob/main/units-5vol/R02-unit01-in-the-forest.md" target="_blank" rel="noopener">smilepat/china-reading-project · units-5vol/R02-unit01-in-the-forest.md</a> (Level 2 Unit 1; synced to main 38bfc20, 2026-12-08; read at main 4aad7d2, 2026-11-25). The English paragraphs of Read A and Read B are unchanged. The key words, Questions A and B, the Skill A and Skill B items, the Talk questions and Word Practice come from the same unit.</p>
+<p>Text: <a href="https://github.com/smilepat/china-reading-project/blob/main/units-5vol/R02-unit01-in-the-forest.md" target="_blank" rel="noopener">smilepat/china-reading-project · units-5vol/R02-unit01-in-the-forest.md</a> (Level 2 Unit 1; read at main 84987b1, 2026-12-16). The English paragraphs of Read A and Read B come from the same unit. The key words, Questions A and B, the Skill A and Skill B items, the Talk questions and Word Practice come from the same unit.</p>
 <p>Learning flow ideas: ce-it/readtowrite (live branch, commit 747115c). Four ideas were adapted for a low level: growing a sentence from a short one, retelling in your own words, marking a step only when the learner leaves work in it, and rule-based notes without scores. Grammar check, logic map, concept summary, AI feedback and scores were left out. No code or wording was copied.</p>
 <p>Teacher page: the lesson plans, the “check first” words, the answers, the notes and the Talk examples come from the unit's Teacher Notes and Answer Key. The pictures follow the book's photo and picture notes and letters (Opener, Words A and B a–d, Read B), drawn with an AI picture tool in the same style as Level 1. The listening is an AI voice (Kokoro, af_heart). The worksheet buttons open Vocab Studio, China edition (china-vocab-studio.netlify.app) and pass only the unit's word list in the part of the address after #.</p>
 <p class="zh" lang="zh-Hans">本课文为本项目原创，并非 Reading Explorer 教材原文。中文译文、网页流程、插图和提示为本样例新增内容。学习流程参考了 ce-it/readtowrite 的四个做法，并按低年级水平简化；未使用语法检查、AI 批改和评分。单文件 HTML，可离线使用；学习记录只保存在本机浏览器，不会上传。答案保存在文件内，不适合需要保密的考试。</p>
@@ -558,12 +558,12 @@ Independent learning companion · Working title: Reading Fieldnotes · Sample v0
 
 <script>
 function defOf(w){return UNITW.find(x=>x.w===w).d;}
-/* Book 2 Unit 1 · In the Forest — unit data for scripts/build-unit.mjs (manuscript units-5vol/R02-unit01-in-the-forest.md, china-reading-project main 38bfc20) */
-const PARAS={"A":["Kai's class goes on a trip to a forest near a mountain. First, they walk under the tall trees. The forest is dark and cool.","Next, they come to a small lake with white sand. Tao wants to throw a rock into the water. \"Stop,\" says Mei. \"Fish live in this lake.\"","Then the class climbs the mountain. Kai looks up at the top, not at his feet. He falls down. \"Can you walk?\" asks the teacher. \"My foot hurts, but I can walk,\" says Kai. Tao takes Kai's bag, and they walk on.","Last, the class gets to the top. The forest and the lake are far down. Their town is very far, and it looks very small. Kai sits on a rock and looks at the town for a long time."],"B":["Italy has a big mountain with small hills on it. The hills are black rock. There are no green fields there. But a small yellow flower grows on the rocks.","Over three hundred years ago, people took the flower to a quiet garden in Oxford, England. But it did not stay in the quiet garden. Its seeds are very small and light. The wind takes them far.","In 1844, trains came to Oxford. Then the flower grew at the station. This place was not quiet, but its black rocks were like the hills at home.","Next, the flower took the train! A train makes a strong wind. The wind takes the seeds down the train tracks.","Today the flower grows by train tracks in many towns. You do not often see it in a farmer's field. It likes rocks, not fields."]};
+/* Book 2 Unit 1 · In the Forest — unit data for scripts/build-unit.mjs (manuscript units-5vol/R02-unit01-in-the-forest.md, china-reading-project main 84987b1) */
+const PARAS={"A":["Kai's class goes on a trip to a forest near a mountain. First, they walk under the tall trees. The forest is dark and cool.","Next, they come to a small lake with white sand. Tao wants to throw a rock into the water. \"Stop,\" says Mei. \"Fish live in this lake.\"","Then the class climbs the mountain. Kai looks up at the top, not at his feet. He falls down. \"Can you walk?\" asks the teacher, and she looks at his foot. \"It hurts a little, but I can walk,\" says Kai. Tao takes Kai's bag, and they walk on slowly.","Last, the class gets to the top. The forest and the lake are far down. Their town is very far, and it looks very small. Kai sits on a rock and looks at the town for a long time."],"B":["Italy has a big mountain with small hills on it. The hills are black rock. There are no green fields there. But a small yellow flower grows on the rocks.","Over three hundred years ago, people took the flower to a quiet garden in Oxford, England. But it did not stay in the quiet garden. Its seeds are very small and light. The wind takes them far.","In 1844, trains came to Oxford. Then the flower grew at the station. This place was not quiet, but its black rocks were like the hills at home.","Next, the flower took the train! A train makes a strong wind. The wind takes the seeds down the train tracks.","Today the flower grows by train tracks in many towns. You do not often see it in a farmer's field. It likes rocks, not fields."]};
 const ZH_PARAS={
  A:['Kai 的班级去一座山附近的森林旅行。首先，他们在高高的大树下走。森林里又暗又凉快。',
  '接着，他们来到一个小湖边，湖边的沙子是白色的。Tao 想把一块石头扔进水里。“停下！”Mei 说，“这个湖里住着鱼呢。”',
- '然后，全班同学去爬山。Kai 抬头看着山顶，没有看脚下。他摔倒了。“你还能走吗？”老师问。“我的脚很疼，但是我能走。”Kai 说。Tao 帮 Kai 拿书包，他们继续往前走。',
+ '然后，全班同学去爬山。Kai 抬头看着山顶，没有看脚下。他摔倒了。“你还能走吗？”老师问，还看了看他的脚。“有一点疼，但是我能走。”Kai 说。Tao 帮 Kai 拿书包，他们慢慢地继续往前走。',
  '最后，全班同学到了山顶。森林和小湖都在很远的下面。他们的小镇离得很远，看上去非常小。Kai 坐在一块石头上，看着小镇看了很久很久。'],
  B:['意大利有一座大山，山上有一些小山丘。这些小山丘是黑色的石头，那里没有绿色的田野。可是，有一种黄色的小花长在这些石头上。',
  '三百多年前，人们把这种花带到了英格兰牛津一个安静的花园里。可是它没有一直待在那个安静的花园里。它的种子又小又轻，风能把它们吹到很远的地方。',
@@ -593,7 +593,7 @@ const QUIZ={
   {q:'Why does Mei say, “Stop”?',zq:'Mei 为什么说“Stop”？',o:['The rock is too big.','The water is cold.','Fish live in the lake.'],a:2,p:2,why:'Mei says, “Fish live in this lake.” Tao should not throw the rock into the water.',zwhy:'Mei 说湖里住着鱼，所以不能把石头扔进湖里。'},
   {q:'Who takes Kai’s bag?',zq:'谁帮 Kai 拿书包？',o:['Mei','Tao','the teacher'],a:1,p:3,why:'The clue is “Tao takes Kai’s bag.”',zwhy:'线索在第 3 段最后一句。'},
   {q:'“The forest and the lake are <b>far down</b>.” What does far down mean?',zq:'far down 是什么意思？想一想：他们现在在哪里？',o:['a long way below them','very big','near them'],a:0,p:4,why:'The class is at the top of the mountain. The forest and the lake are a long way below them.',zwhy:'全班在山顶上，森林和湖在他们下面很远的地方。'},
-  {q:'Why does Tao take Kai’s bag?',zq:'Tao 为什么帮 Kai 拿书包？',o:['Kai’s bag is too big.','Kai is sick.','Kai’s foot hurts.'],a:2,p:3,why:'Kai falls down and says, “My foot hurts.” So Tao helps him.',zwhy:'Kai 摔倒了，脚很疼，所以 Tao 帮他。'}],
+  {q:'Why does Tao take Kai’s bag?',zq:'Tao 为什么帮 Kai 拿书包？',o:['Kai’s bag is too big.','Kai is sick.','Kai’s foot hurts.'],a:2,p:3,why:'Kai falls down. The teacher looks at his foot, and Kai says, “It hurts a little.” So Tao helps him.',zwhy:'Kai 摔倒了，老师看了看他的脚，Kai 说有一点疼，所以 Tao 帮他。'}],
  B:[{q:'What is the text about?',zq:'这篇短文主要讲什么？',o:['a yellow flower that went to new places by train','how people build a train station','a farmer who grows flowers in a field'],a:0,p:4,why:'The text tells how a small yellow flower “took the train” to new towns.',zwhy:'短文讲一种黄色小花“坐火车”去了新的地方。'},
   {q:'Where does the flower first come from?',zq:'这种花最早来自哪里？',o:['a farmer’s field','black hills on a big mountain','a train station'],a:1,p:1,why:'The clue is “Italy has a big mountain with small hills on it. The hills are black rock.”',zwhy:'线索在第 1 段：意大利一座大山上的黑色小山丘。'},
   {q:'How does a train help the seeds?',zq:'火车怎样帮助种子？',o:['Workers put the seeds in bags.','It brings water to the seeds.','It makes a strong wind.'],a:2,p:4,why:'The clue is “A train makes a strong wind. The wind takes the seeds down the train tracks.”',zwhy:'线索在第 4 段：火车带起大风，风把种子吹走。'},
@@ -624,8 +624,8 @@ const U={label:'In the Forest',unitLabel:'Level 2 Unit 1',slug:'in-the-forest',
  story:[['Kai',/\bkai\b/],['Tao',/\btao\b/],['Mei',/\bmei\b/],['forest',/\bforests?\b/],['lake',/\blakes?\b/],['mountain',/\bmountains?\b/],['rock',/\brocks?\b/]],
  storyHint:['forest','lake','mountain','rock'],
  ws:{skillA:null,skillAHead:'<p class="ws-sm"><b>Follow the order.</b> Order words: first, next, then, last. Write 1, 2, 3, 4, then write the order word from the story.</p>',ytAq:'What does Kai do at the very end of the story? Write one sentence.<br>______________________________________________',
-  writeQ:'What quiet place do you like?',write:'<p class="ws-build">I like ______________ because it is ______________. <span class="ws-sm">You can use: forest, lake, hill, field, park, my room.</span></p>',moreLines:1,
-  talkA:'<p>You are on a trip to a forest or a lake. What is one thing you do there? What is one thing you do not do? Why?</p><p class="ws-sm">On a trip, I ______, because …</p>',talkALines:1,
+  writeQ:'What quiet place do you like?',write:'<p class="ws-build">I like ______________ because it is ______________. <span class="ws-sm">You can use: the forest, the lake, the hill, the field, the park, my room.</span></p>',moreLines:1,
+  talkA:'<p>You are on a trip to a forest or a lake. What is one thing you do there? What is one thing you do not do? Why?</p><p class="ws-sm">On a trip, I ______, because … I do not ______, because …</p>',talkALines:1,
   readBNote:'<p class="ws-sm">Italy, Oxford, England = places. seeds = 种子 · station = 火车站 · tracks = 铁轨</p>',
   skillB:({qs})=>'<h3>4 Guess the word. Circle the answer.</h3><p class="ws-sm">The next sentence often tells you about a new word. Look for is, It is, They are, like, or for.</p>'+qs(QUIZ.B.filter(q=>q.skill),1),
   ytB:'“Today the flower grows by train tracks in many towns.” What are train tracks here? ______________________',
