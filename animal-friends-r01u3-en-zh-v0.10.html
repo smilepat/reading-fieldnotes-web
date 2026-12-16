@@ -380,7 +380,7 @@ label.opt.opt-in{display:inline-flex;margin:4px 8px 4px 0;min-width:58px}
 <section class="section" id="s5" hidden aria-labelledby="t5">
   <div class="tagrow"><span class="tag">My words</span><span>Tell the story again</span></div>
   <h2 id="t5">Tell it your way.</h2>
-  <p class="sub">Write one sentence about an animal you like. If you want more, tell the story of Read A. <span class="zh" lang="zh-Hans">先写一句关于你喜欢的动物的话。想多写的话，再用自己的话写一写 Read A 的故事。</span></p>
+  <p class="sub">Write two sentences about an animal you like. If you want more, tell the story of Read A. <span class="zh" lang="zh-Hans">先写两句关于你喜欢的动物的话。想多写的话，再用自己的话写一写 Read A 的故事。</span></p>
   <div class="card">
     <h3>Write: What animal do you like?</h3>
     <p>I like ______. They are ______.</p>
@@ -551,7 +551,7 @@ label.opt.opt-in{display:inline-flex;margin:4px 8px 4px 0;min-width:58px}
 <footer>
 Independent learning companion · Working title: Reading Fieldnotes · Sample v0.10 EN/ZH · Level 1 Unit 3 · Not an official National Geographic Learning product.
 <details><summary>Sources &amp; use · 来源与使用说明</summary>
-<p>Text: <a href="https://github.com/smilepat/china-reading-project/blob/main/units-5vol/R01-unit03-animal-friends.md" target="_blank" rel="noopener">smilepat/china-reading-project · units-5vol/R01-unit03-animal-friends.md</a> (Level 1 Unit 3; synced to main 38bfc20, 2026-12-08, 2026-11-23). The English paragraphs of Read A and Read B are unchanged. The key words, Questions A and B, the It/They skill items and the Talk questions come from the same unit.</p>
+<p>Text: <a href="https://github.com/smilepat/china-reading-project/blob/main/units-5vol/R01-unit03-animal-friends.md" target="_blank" rel="noopener">smilepat/china-reading-project · units-5vol/R01-unit03-animal-friends.md</a> (Level 1 Unit 3; read at main 84987b1, 2026-12-16). The English paragraphs of Read A and Read B come from the same unit. The key words, Questions A and B, the It/They skill items and the Talk questions come from the same unit.</p>
 <p>Learning flow ideas: ce-it/readtowrite (live branch, commit 747115c). Four ideas were adapted for a low level: growing a sentence from a short one, retelling in your own words, marking a step only when the learner leaves work in it, and rule-based notes without scores. Grammar check, logic map, concept summary, AI feedback and scores were left out. No code or wording was copied.</p>
 <p>Teacher page: the lesson plans, the “check first” words, the answers, the background note and the Talk examples come from the unit's Teacher Notes and Answer Key. The word meanings come from the book's glossary (data/glossary.json). The pictures in step 2 (Words A and B) and step 5 (Skill A) follow the book's picture notes and letters (a–d, a–c), drawn in the same style as the first picture (v0.10). The worksheet buttons open Vocab Studio, China edition (china-vocab-studio.vercel.app, as in v0.7) and pass only the unit's word list in the part of the address after #.</p>
 <p class="zh" lang="zh-Hans">本课文为本项目原创，并非 Reading Explorer 教材原文。中文译文、网页流程、插图和提示为本样例新增内容。学习流程参考了 ce-it/readtowrite 的四个做法，并按低年级水平简化；未使用语法检查、AI 批改和评分。单文件 HTML，可离线使用；学习记录只保存在本机浏览器，不会上传。答案保存在文件内，不适合需要保密的考试。</p>
@@ -616,7 +616,7 @@ const BUILD=[
 const EXAMPLE='First, Kai and Mei play with Coco in Grandma’s garden. Then, the ball goes up high, but Coco can’t catch it. In the end, Mei has the ball, and Coco catches it in his mouth.';
 const KEY='reading-fieldnotes-r01u3-enzh-v1';
 const U={label:'Animal Friends',unitLabel:'Level 1 Unit 3',slug:'animal-friends',
- skillB:()=>'<div class="card skill"><h3>Reading skill: It and They</h3><p><b>It</b> means one thing or one animal. <b>They</b> means two or more things, animals, or people. Find the thing or the animal in the sentence before. For an animal with a name, like Coco, we say <i>he</i> or <i>she</i>.</p><p class="sub"><b>Watch:</b> Read A says, “Coco jumps, but he can’t catch it.” What can’t Coco catch? The ball. So <i>it</i> = the ball. <span class="zh" lang="zh-Hans">It 指一个东西或一只动物；They 指两个或更多。到前一句里去找它指的是什么。</span></p></div>',
+ skillB:()=>'<div class="card skill"><h3>Reading skill: It and They</h3><p><b>It</b> means one thing or one animal. <b>They</b> means two or more things, animals, or people. Find the thing or the animal in the sentence before. For an animal with a name, like Coco, we say <i>he</i> or <i>she</i>.</p><p class="sub"><b>Watch:</b> Read A says, “The ball goes up high. Coco jumps, but he can’t catch it.” What can’t Coco catch? The ball. So <i>it</i> = the ball. <span class="zh" lang="zh-Hans">It 指一个东西或一只动物；They 指两个或更多。到前一句里去找它指的是什么。</span></p></div>',
  ytB:{html:'<p>Read B says, “Look at the cat’s ears. <b>They</b> go down, too.” What does <i>They</i> mean?</p><p class="qh" id="qhBy"></p><label>The <input class="ytin" id="ytB" type="text" autocomplete="off" aria-label="They means the ..."></label>',
   hint:'They 指两个或更多的东西。看看前一句，说的是猫的什么？',test:t=>/\bears?\b/.test(t),why:'They = the cat’s ears. Two ears → they.',zwhy:'They 指猫的两只耳朵。',p:4,note:'Your turn (They = the ...)'},
  order:{why:'Kai says “Catch the ball!” → Coco can’t catch it → Mei has the ball → Coco catches it.',zwhy:'Kai 先让 Coco 接球，没接住；后来球在 Mei 手里，Coco 接住了。',p:2},

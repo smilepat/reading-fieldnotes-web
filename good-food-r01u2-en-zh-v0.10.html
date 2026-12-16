@@ -374,7 +374,7 @@ label.opt.opt-in{display:inline-flex;margin:4px 8px 4px 0;min-width:58px}
     <p class="sub"><b>Watch:</b> I read, “They eat the soup.” Who? Mei and her family. Where? In the kitchen. What do they do? They eat the soup.</p>
     <p>Read the story again. Write one word on each line. <span class="zh inl" lang="zh-Hans">再读一遍故事，每条横线上写一个词。</span></p>
     <table class="tt sa"><thead><tr><th>QUESTION</th><th>ANSWER</th></tr></thead><tbody id="saRows"></tbody></table>
-    <div class="wm-row"><p><b>Your turn.</b> Who says, “What are you cooking?” Mei’s <input class="ytin" id="ytA" style="width:min(160px,40vw)" autocomplete="off" aria-label="Your turn: Mei's ..."> .</p>
+    <div class="wm-row"><p><b>Your turn.</b> Where does Mei get the tomatoes? In Grandma’s <input class="ytin" id="ytA" style="width:min(160px,40vw)" autocomplete="off" aria-label="Your turn: In Grandma's ..."> .</p>
       <div class="fb" id="ytAFb" aria-live="polite"></div></div>
   </div>
   <div class="card" id="builds"></div>
@@ -489,13 +489,13 @@ label.opt.opt-in{display:inline-flex;margin:4px 8px 4px 0;min-width:58px}
       <tr><td>3 What does It mean?</td><td>B (the apple)</td><td>reference</td></tr>
       <tr><td>4 What does strong mean?</td><td>C</td><td>vocabulary</td></tr>
       <tr><td>5–7 It, They and Them (Skill B)</td><td>the oranges · the cup · the carrots</td><td>reference</td></tr>
-      <tr><td>Your turn: It has a lot of water.</td><td>(an) apple</td><td>reference</td></tr>
+      <tr><td>Your turn: “Can I cut them?” (Reading A)</td><td>tomatoes (the tomatoes)</td><td>reference</td></tr>
     </tbody></table>
     <p class="sub">Questions 1–4 of each part are the book's Questions A and B, in the book's order, so the letters match the Answer Key. <span class="zh inl" lang="zh-Hans">两部分的第 1–4 题与书中 Questions A、B 相同，顺序和答案字母也相同。</span></p>
     <ul class="klist">
       <li><b>Step 2, Words A (the book's Words A):</b> 1 kitchen d · 2 cook c · 3 soup a · 4 cut b. The printed worksheet uses the same letters.</li>
       <li><b>Step 2, Words B (the book's Words B):</b> 1 fruit c · 2 drink b · 3 strong a · 4 body d. The printed worksheet uses the same letters.</li>
-      <li><b>Step 5, warm-up (the book's Skill A):</b> father · garden · kitchen · cook (also accept: make). Your turn: mother.</li>
+      <li><b>Step 5, warm-up (the book's Skill A):</b> father · garden · kitchen · cook (also accept: make). Your turn: garden.</li>
       <li><b>Step 5, sentences:</b> <span id="tBuild"></span></li>
       <li><b>Step 6, Write (the book's Write):</b> I eat fruit for a strong body.</li>
       <li><b>Step 6, story (more to try, one example):</b> <span id="tExample"></span></li>
@@ -554,7 +554,7 @@ label.opt.opt-in{display:inline-flex;margin:4px 8px 4px 0;min-width:58px}
 <footer>
 Independent learning companion · Working title: Reading Fieldnotes · Sample v0.10 EN/ZH · Level 1 Unit 2 · Not an official National Geographic Learning product.
 <details><summary>Sources &amp; use · 来源与使用说明</summary>
-<p>Text: <a href="https://github.com/smilepat/china-reading-project/blob/main/units-5vol/R01-unit02-good-food.md" target="_blank" rel="noopener">smilepat/china-reading-project · units-5vol/R01-unit02-good-food.md</a> (Level 1 Unit 2; synced to main 38bfc20, 2026-12-08; read at main 2138449, 2026-11-24). The English paragraphs of Read A and Read B are unchanged. The key words, Questions A and B, the Skill A and Skill B items and the Talk questions come from the same unit.</p>
+<p>Text: <a href="https://github.com/smilepat/china-reading-project/blob/main/units-5vol/R01-unit02-good-food.md" target="_blank" rel="noopener">smilepat/china-reading-project · units-5vol/R01-unit02-good-food.md</a> (Level 1 Unit 2; read at main 84987b1, 2026-12-16). The English paragraphs of Read A and Read B come from the same unit. The key words, Questions A and B, the Skill A and Skill B items and the Talk questions come from the same unit.</p>
 <p>Learning flow ideas: ce-it/readtowrite (live branch, commit 747115c). Four ideas were adapted for a low level: growing a sentence from a short one, retelling in your own words, marking a step only when the learner leaves work in it, and rule-based notes without scores. Grammar check, logic map, concept summary, AI feedback and scores were left out. No code or wording was copied.</p>
 <p>Teacher page: the lesson plans, the “check first” words, the answers, the notes and the Talk examples come from the unit's Teacher Notes and Answer Key. The word meanings come from the book's glossary (data/glossary.json). The page was built with scripts/build-unit.mjs. The pictures follow the book's photo and picture notes and letters (Opener, Words A and B a–d, Read B), drawn in the same style as the Unit 3 sample. The worksheet buttons open Vocab Studio, China edition (china-vocab-studio.vercel.app, as in v0.7) and pass only the unit's word list in the part of the address after #.</p>
 <p class="zh" lang="zh-Hans">本课文为本项目原创，并非 Reading Explorer 教材原文。中文译文、网页流程、插图和提示为本样例新增内容。学习流程参考了 ce-it/readtowrite 的四个做法，并按低年级水平简化；未使用语法检查、AI 批改和评分。单文件 HTML，可离线使用；学习记录只保存在本机浏览器，不会上传。答案保存在文件内，不适合需要保密的考试。</p>
@@ -564,7 +564,7 @@ Independent learning companion · Working title: Reading Fieldnotes · Sample v0
 
 <script>
 function defOf(w){return UNITW.find(x=>x.w===w).d;}
-/* Book 1 Unit 2 · Good Food — unit data for scripts/build-unit.mjs (manuscript units-5vol/R01-unit02-good-food.md, china-reading-project main 2138449) */
+/* Book 1 Unit 2 · Good Food — unit data for scripts/build-unit.mjs (manuscript units-5vol/R01-unit02-good-food.md, china-reading-project main 84987b1) */
 const PARAS={
  A:["\"We can cook soup,\" says Mei's father. They go to Grandma's garden. Mei gets three red tomatoes.","In the kitchen, Mei washes the tomatoes. \"Can I cut them?\" she says. \"Yes,\" says her father. She cuts them.","They cook the tomatoes in hot water. The kitchen is warm.","Mei's mother comes into the kitchen. \"What are you cooking?\" she says. \"Tomato soup!\" says Mei. They eat the soup. \"I cut this big one!\" says Mei."],
  B:["Your body has a lot of water. You need water all day.","You run and play. Now you are hot. Your body needs a drink. Drink some water.","Fruit has water, too. An apple is a fruit. It has a lot of water. Eat fruit on a hot day!","Water and good food make your body strong. A strong body can run and play. Drink water, and be strong!"]};
@@ -617,18 +617,18 @@ const EXAMPLE='First, Mei gets three red tomatoes in Grandma’s garden. Then, s
 const KEY='reading-fieldnotes-r01u02-enzh-v1';
 const U={label:'Good Food',unitLabel:'Level 1 Unit 2',slug:'good-food',
  skillB:()=>'<div class="card skill"><h3>Reading skill: What “It”, “They”, and “Them” mean</h3><p><b>It</b> means one thing. <b>They</b> and <b>them</b> mean two or more things or people. Find the thing or things in the sentence before.</p><p class="sub"><i>Bananas and oranges are fruit. <b>They</b> are good for you.</i> → <b>They</b> = bananas and oranges</p><p class="sub"><b>Watch:</b> Reading A says, “Mei washes the tomatoes. ‘Can I cut them?’” What does she want to cut? The tomatoes. So <i>them</i> = the tomatoes. <span class="zh" lang="zh-Hans">It 指一个东西；They 和 them 指两个或更多的东西或人。到前一句里去找它们指的是什么。</span></p></div>',
- ytB:{html:'<p>Reading B says, “An apple is a fruit. <b>It</b> has a lot of water.” What does <i>It</i> mean?</p><p class="qh" id="qhBy"></p><label>An <input class="ytin" id="ytB" type="text" autocomplete="off" aria-label="It means an ..."></label>',
-  hint:'It 指一个东西。前一句说的是什么水果？',test:t=>/\bapples?\b/.test(t),why:'It = an apple. “An apple is a fruit. It has a lot of water.”',zwhy:'It 指苹果。',p:3,note:'Your turn (It = an ...)'},
+ ytB:{html:'<p>Reading A says, “Mei washes the tomatoes. ‘Can I cut <b>them</b>?’ she says.” What does <i>them</i> mean?</p><p class="qh" id="qhBy"></p><label>The <input class="ytin" id="ytB" type="text" autocomplete="off" aria-label="them means the ..."></label>',
+  hint:'them 指两个或更多的东西。看看前一句 Mei 洗的是什么。',test:t=>/\btomato(es)?\b/.test(t),why:'Them = the tomatoes. “Mei washes the tomatoes. ‘Can I cut them?’”',zwhy:'them 指 Mei 洗的那些西红柿。',part:'A',p:2,note:'Your turn (them = the ...)'},
  order:{why:'Mei gets tomatoes in the garden → she washes and cuts them → they cook them in hot water → they eat the soup.',zwhy:'先在菜园摘西红柿，再洗、切，然后放进热水里煮，最后一起喝汤。',p:2},
- ytA:{test:t=>okWord(t,'(mother|mom|mum)'),yes:'Yes. “Mei’s mother comes into the kitchen. ‘What are you cooking?’ she says.”',zyes:'对了！是 Mei 的妈妈问的。',no:'Not yet. Read paragraph 4 again.',zno:'再读一遍第 4 段。'},
+ ytA:{test:t=>okWord(t,'gardens?'),yes:'Yes. “They go to Grandma’s garden. Mei gets three red tomatoes.”',zyes:'对了！Mei 是在奶奶的菜园里摘的西红柿。',no:'Not yet. Read paragraph 1 again.',zno:'再读一遍第 1 段。'},
  story:[['Mei',/\bmei\b/],['father',/\b(father|dad)\b/],['tomato',/\btomato(es)?\b/],['soup',/\bsoups?\b/],['cook',/\bcook(s|ed|ing)?\b/],['cut',/\bcut(s|ting)?\b/],['kitchen',/\bkitchens?\b/]],
  storyHint:['tomatoes','soup','cook','cut'],
- ws:{skillA:()=>'<h3>5 Who, Where, and What? Write one word on each line.</h3><div class="ws-sa">'+SA.map(r=>'<p><b>'+r.q.replace(/ \(.*\)$/,'')+'</b> '+esc(r.pre)+' ____________'+esc(r.post)+'</p>').join('')+'</div><p class="ws-sm"><b>Your turn.</b> Who says, “What are you cooking?” Mei’s ____________.</p>',
+ ws:{skillA:()=>'<h3>5 Who, Where, and What? Write one word on each line.</h3><div class="ws-sa">'+SA.map(r=>'<p><b>'+r.q.replace(/ \(.*\)$/,'')+'</b> '+esc(r.pre)+' ____________'+esc(r.post)+'</p>').join('')+'</div><p class="ws-sm"><b>Your turn.</b> Where does Mei get the tomatoes? In Grandma’s ____________.</p>',
   writeQ:'What food is good for your body?',write:'<p class="ws-build">I eat ______________ for a strong body. <span class="ws-sm">You can use: fruit, vegetables, soup, eggs.</span></p>',moreLines:1,
   talkA:'<p>Do you like to help in the kitchen? Why or why not?</p><p class="ws-sm">I (like / don’t like) to help in the kitchen, because …</p>',talkALines:1,
   readBNote:'',
   skillB:()=>'<h3>4 It, They and Them. Circle the answer.</h3><p class="ws-sm"><b>It</b> = one thing. <b>They</b> and <b>them</b> = two or more. Look in the sentence before.</p>'+QUIZ.B.filter(q=>q.skill).map((q,i)=>'<p class="ws-build"><b>'+(i+1)+'.</b> '+q.q.replace(/ What does (\w+) mean\?$/,' <i>$1</i> = ')+'<span class="ws-pick">'+q.o.join(' &nbsp;/&nbsp; ')+'</span></p>').join(''),
-  ytB:'“An apple is a fruit. It has a lot of water.” <i>It</i> = an ______________',
+  ytB:'Reading A: “Mei washes the tomatoes. ‘Can I cut them?’ she says.” <i>them</i> = the ______________',
   talkB:'<p>What do you eat or drink on a hot day?</p><p class="ws-sm">On a hot day, I eat or drink …</p>',talkBLines:1}};
 /* Word Practice A–C (the book's, units-5vol/R01-unit02-good-food.md; answers from the Answer Key) */
 const WP={"A":{"inst":"Write the right word on each line.","bank":["kitchen","cook","soup","cut","body","strong","fruit","drink"],"items":[{"t":"I eat ______ every morning. I like apples and oranges.","a":"fruit"},{"t":"My father is in the ______. He makes breakfast.","a":"kitchen"},{"t":"The bread is big. ______ it with this knife.","a":"cut"},{"t":"I ______ milk every morning.","a":"drink"},{"t":"This ______ is hot. Eat it slowly.","a":"soup"},{"t":"Run and play. It is good for your ______.","a":"body"},{"t":"I want to ______ dinner for my family.","a":"cook"},{"t":"An elephant is big and ______.","a":"strong"}]},"B":{"inst":"Yes or no? Circle the answer.","bank":null,"items":[{"t":"We cook in the kitchen.","a":"yes"},{"t":"A carrot is a fruit.","a":"no"},{"t":"We cut bread with a spoon.","a":"no"},{"t":"We drink water.","a":"yes"}]},"C":{"inst":"Words from Unit 1. Write the right word on each line.","bank":["garden","grow","tomato","vegetable","need","light","air","warm"],"items":[{"t":"A carrot is a ______.","a":"vegetable"},{"t":"Flowers ______ in spring.","a":"grow"},{"t":"Today is cold, but my room is ______.","a":"warm"},{"t":"Babies ______ a lot of sleep.","a":"need"},{"t":"I cannot read at night. There is no ______.","a":"light"},{"t":"Our school has a ______ with many flowers.","a":"garden"},{"t":"A ______ is red.","a":"tomato"},{"t":"Open the window. The ______ is good.","a":"air"}]}};
