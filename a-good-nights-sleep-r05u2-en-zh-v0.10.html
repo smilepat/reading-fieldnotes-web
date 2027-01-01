@@ -140,10 +140,18 @@ a.btn{display:inline-block;text-decoration:none;border:1.5px solid var(--green);
 .ws-read.ws-long{font-size:12pt;line-height:1.55}
 .ws-wpc{columns:2;column-gap:28px}.ws-wpc .ws-wp{break-inside:avoid;margin:0 0 6px}
 .ws-dense{font-size:10.5pt;line-height:1.36}.ws-dense p{margin:2px 0}.ws-dense h3{font-size:12pt;margin:8px 0 3px}
-.ws-dense .ws-q,.ws-dense .ws-build{margin:3px 0}.ws-dense .ws-build{line-height:1.8}.ws-dense .ws-opts span{margin:1px 18px 1px 0}
+.ws-dense .ws-q,.ws-dense .ws-build{margin:3px 0}.ws-dense .ws-build{line-height:1.68}.ws-dense .ws-opts span{margin:1px 18px 1px 0}
 .ws-dense .ws-head{font-size:12pt;margin-bottom:6px}.ws-dense .ws-sm{font-size:10pt}.ws-dense .ws-means{font-size:10pt}
-.ws-dense .ws-read.ws-long,.ws-dense .ws-read{font-size:11.5pt;line-height:1.5;padding:8px 12px}
+.ws-dense .ws-read.ws-long,.ws-dense .ws-read{font-size:12.5pt;line-height:1.5;padding:8px 12px}
 .ws-dense .ws-wpc .ws-wp{font-size:10.5pt;margin:0 0 3px}.ws-dense .ws-wm li{margin:1px 0}
+.ws-read sup{line-height:0}.ws-read p{break-inside:avoid}.ws-dense .ws-top.ws-topS{grid-template-columns:19% 1fr}
+/* Word practice stays in one piece: on the last page of Read B when it fits there, else on a new page */
+.ws-end{break-inside:avoid}.ws-wpall{break-inside:avoid;padding-top:14px}
+.ws-nb{white-space:nowrap}.ws-keep{break-inside:avoid;break-after:avoid}.ws h3+.ws-sm{break-after:avoid}
+/* a short question and its choices share one line when both fit */
+.ws-q:not(.cmp):has(>.ws-opts){display:flex;flex-wrap:wrap;column-gap:22px;align-items:baseline}.ws-q:not(.cmp):has(>.ws-opts)>p{margin:0}
+.ws-read{-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ws .tt{font-size:10.5pt;margin:4px 0;break-inside:avoid}.ws .tt th,.ws .tt td{padding:3px 8px;border-bottom:1px solid #999}.ws .tt th{color:#000;font-size:10pt;letter-spacing:0}
 .ws-dense .line{height:22px}.ws-dense h3{margin:6px 0 2px}.ws-dense .ws-head{padding-bottom:4px}.ws-dense .ws-read p{margin:3px 0}.ws-dense .ws-read h4{font-size:12pt;margin:0 0 2px}
 @media print{
  body{background:#fff!important}
@@ -980,38 +988,38 @@ function drawWP(){if(!$('wpCard'))return;let ok=0,done=0,all=0;
  drawWP();})();
 
 /* ---- printed worksheet: a blank English sheet made from the same data (never the learner's answers) ---- */
-(function(){const mOrder=[1,3,0,2],L=n=>'<span class="line"></span>'.repeat(n);
- const match=P=>(WMP[P].some(p=>!p.m)?'<div class="ws-pics">'+WMP[P].map((p,k)=>p.m?'':'<figure><img alt="" data-img="'+p.k+'">'+LET[k]+'</figure>').join('')+'</div>':'')+(WMP[P].some(p=>p.m)?'<ul class="ws-means">'+WMP[P].map((p,k)=>p.m?'<li><b>'+LET[k]+'.</b> '+esc(p.m)+'</li>':'').join('')+'</ul>':'')+'<ol class="ws-wm">'+WORDS[P].map(w=>'<li>'+markWord(w.s,w.w,'<b>$&</b>')+' &nbsp;'+wmLab(P).replace('Picture or meaning:','Letter:')+' ____</li>').join('')+'</ol>';   // v0.10: the book's Words A/B (picture letters as in the Answer Key)
+(function(){const mOrder=[1,3,0,2],L=n=>'<span class="line"></span>'.repeat(n),keep=h=>h?'<div class="ws-keep">'+h+'</div>':'';
+ const match=P=>(WMP[P].some(p=>!p.m)?'<div class="ws-pics">'+WMP[P].map((p,k)=>p.m?'':'<figure><img alt="" data-img="'+p.k+'">'+LET[k]+'</figure>').join('')+'</div>':'')+(WMP[P].some(p=>p.m)?'<ul class="ws-means">'+WMP[P].map((p,k)=>p.m?'<li><b>'+LET[k]+'.</b> '+esc(p.m)+'</li>':'').join('')+'</ul>':'')+'<ol class="ws-wm">'+WORDS[P].map(w=>'<li>'+markWord(w.s,w.w,'<b>$&</b>')+' &nbsp;'+'<span class="ws-nb">'+wmLab(P).replace('Picture or meaning:','Letter:')+' ____</span></li>').join('')+'</ol>';   // v0.10: the book's Words A/B (picture letters as in the Answer Key)
  const many=P=>WORDS[P].length>4,long=P=>PARAS[P].join(' ').split(/\s+/).length>140;
  const read=P=>'<div class="ws-read'+(long(P)?' ws-long':'')+'"><h4>'+TITLES[P]+'</h4>'+PARAS[P].map((p,i)=>'<p><sup>'+(i+1)+'</sup> '+esc(p)+'</p>').join('')+'</div>';
- const qs=(list,start)=>list.map((q,i)=>'<div class="ws-q'+(W.compact&&!q.w?' cmp':'')+'"><p><b>'+(start+i)+'.</b> '+q.q+(q.w?' &nbsp; '+(q.pre||'')+' ____________ '+(q.post||'')+'</p>':'</p><p class="ws-opts">'+q.o.map((o,j)=>'<span>'+(q.short?o:'ABCDE'[j]+'. '+o)+'</span>').join('')+'</p>')+'</div>').join('');
+ const qs=(list,start)=>list.map((q,i)=>'<div class="ws-q'+(W.compact&&!q.w?' cmp':'')+'"><p><b>'+(start+i)+'.</b> '+q.q+(q.w?(/_{3,}/.test(q.q)?'':' &nbsp; '+(q.pre||'')+(q.pre||q.post?' ____________ ':' <span class="ws-nb">__________________________</span> ')+(q.post||''))+'</p>':'</p><p class="ws-opts">'+q.o.map((o,j)=>'<span>'+(q.short?o:'ABCDE'[j]+'. '+o)+'</span>').join('')+'</p>')+'</div>').join('');
  const W=U.ws,wsN=W.skillA?6:5;
  $('sheet').innerHTML='<div class="ws'+(long('A')||long('B')?' ws-dense':'')+'">'
- +'<div class="ws-head"><b>'+U.label+' · Read A · '+TITLES.A+'</b><span>Name ____________________ &nbsp; Date ____________</span></div>'
+ +'<div class="ws-head"><b>'+U.label+' · Read A · '+TITLES.A+'</b><span>Name ________________ &nbsp; Date __________</span></div>'
  +'<div class="ws-top'+(many('A')?' ws-topS':'')+'"><img alt="" id="wsImg"><div><h3>1 Look. What can you see? Circle.</h3><p class="ws-opts">'+LOOK.map(l=>'<span>'+l[0]+'</span>').join('')+'</p>'
  +(many('A')?'</div></div><h3>2 Words. '+wmIns('A')+'</h3><div class="ws-wmgrid ws-many">'+match('A')+'</div>':'<h3>2 Words. '+wmIns('A')+'</h3>'+match('A')+'</div></div>')
  +'<h3>3 Read.</h3>'+read('A')
  +'<h3>4 Check. Circle A, B or C.</h3>'+(()=>{   // Check A: questions, then (Skill A in Check A) a rule line, the Skill A items and Your turn; the order question is numbered in place
   const base=QUIZ.A.filter(q=>!q.skill),sk=QUIZ.A.filter(q=>q.skill);let n=base.length+1,h=qs(base,1);
   const ord=()=>'<div class="ws-q"><p><b>'+(n++)+'.</b> '+(U.orderQ||'Put the events in order.')+' Write 1, 2, 3, 4. (1 = first)</p>'+ORDER.map(o=>'<p class="ws-ord">____ '+o+(U.orderWords?' &nbsp;(______________)':'')+'</p>').join('')+'</div>';
-  if(U.skillA){h+=(W.skillAHead||'');if(U.orderSkill&&ORD_A)h+=ord();h+=qs(sk,n);n+=sk.length;if(W.ytAq)h+='<div class="ws-q"><p><b>Your turn.</b> '+W.ytAq+'</p></div>';}
+  if(U.skillA){h+=keep(W.skillAHead);if(U.orderSkill&&ORD_A)h+=ord();h+=qs(sk,n);n+=sk.length;if(W.ytAq)h+='<div class="ws-q"><p><b>Your turn.</b> '+W.ytAq+'</p></div>';}
   if(!U.orderSkill&&ORD_A)h+=ord();return h;})()
  +(W.skillA?W.skillA():'')
  +'<h3>'+wsN+' Grow a sentence. Circle the right words.</h3>'+BUILD.map((b,i)=>'<p class="ws-build"><b>'+(i+1)+'.</b> '+esc(b.base)+b.slots.map(s=>{const lead=(s.o[0][0].match(/^,?\s*/)||[''])[0];return esc(lead)+'<span class="ws-pick">'+s.o.map(o=>esc(o[0].replace(/^,?\s*/,''))).join(' &nbsp;/&nbsp; ')+'</span>';}).join('')+'.</p>').join('')
  +'<h3>'+(wsN+1)+' Write. '+W.writeQ+'</h3>'+W.write
- +'<h3>More to try. Tell the story in 2 or 3 sentences.</h3><p class="ws-sm">You can start with: First, … &nbsp; Then, … &nbsp; In the end, …</p>'+L(W.moreLines)
- +'<div class="ws-q"><h3>Think and talk</h3>'+W.talkA+L(W.talkALines)+'</div>'
- +'<div class="ws-head pb"><b>'+U.label+' · Read B · '+TITLES.B+'</b><span>Name ____________________ &nbsp; Date ____________</span></div>'
+ +'<div class="ws-end"><h3>More to try. Tell the story in 2 or 3 sentences.</h3><p class="ws-sm">You can start with: First, … &nbsp; Then, … &nbsp; In the end, …</p>'+L(Math.max(2,W.moreLines))
+ +'<div class="ws-q"><h3>Think and talk</h3>'+W.talkA+L(W.talkALines)+'</div></div>'
+ +'<div class="ws-head pb"><b>'+U.label+' · Read B · '+TITLES.B+'</b><span>Name ________________ &nbsp; Date __________</span></div>'
  +'<h3>1 Words. '+wmIns('B')+'</h3><div class="ws-wmgrid'+(many('B')?' ws-many':'')+'">'+match('B')+'</div>'
  +'<h3>2 Read.</h3>'+read('B')+(W.readBNote||'')
  +'<h3>3 Check. Circle A, B or C.</h3>'+qs(QUIZ.B.filter(q=>!q.skill),1)
  +W.skillB({qs,L})
- +(ORD_A?'':(W.orderBHead||'')+'<div class="ws-q"><p>'+(U.orderQ||'Put the events in order.')+' Write '+ORDER.map((_,k)=>k+1).join(', ')+'. (1 = first)</p>'+ORDER.map(o=>'<p class="ws-ord">____ '+o+(U.orderWords?' &nbsp;(______________)':'')+'</p>').join('')+'</div>')
+ +(ORD_A?'':keep(W.orderBHead)+'<div class="ws-q"><p>'+(U.orderQ||'Put the events in order.')+' Write '+ORDER.map((_,k)=>k+1).join(', ')+'. (1 = first)</p>'+ORDER.map(o=>'<p class="ws-ord">____ '+o+(U.orderWords?' &nbsp;(______________)':'')+'</p>').join('')+'</div>')
  +'<div class="ws-q"><p><b>Your turn.</b> '+W.ytB+'</p></div>'
  +'<div class="ws-q"><h3>Think and talk</h3>'+W.talkB+L(W.talkBLines)+'</div>'
- +(WP&&WP.A?'<div class="ws-head pb"><b>'+U.label+' · Word practice</b><span>Name ____________________ &nbsp; Date ____________</span></div>'
+ +(WP&&WP.A?'<div class="ws-wpall"><div class="ws-head"><b>'+U.label+' · Word practice</b><span>Name ________________ &nbsp; Date __________</span></div>'
   +WPK.map(k=>{const s=WP[k];return '<h3>'+k+'. '+esc(s.inst)+'</h3>'+(s.bank?'<p class="ws-opts ws-bank">'+s.bank.map(w=>'<span>'+esc(w)+'</span>').join('')+'</p>':'')
-   +'<div class="ws-wpc">'+s.items.map((it,i)=>'<p class="ws-wp"><b>'+(i+1)+'.</b> '+(!s.bank?esc(it.t)+' &nbsp; <span class="ws-pick">yes &nbsp;/&nbsp; no</span>':esc(it.t).replace(/_{3,}/,'______________'))+'</p>').join('')+'</div>';}).join(''):'')
+   +'<div class="ws-wpc">'+s.items.map((it,i)=>'<p class="ws-wp"><b>'+(i+1)+'.</b> '+(!s.bank?esc(it.t.replace(/\s*\(yes ?\/ ?no\)\s*$/,''))+' &nbsp; <span class="ws-pick">yes &nbsp;/&nbsp; no</span>':esc(it.t).replace(/_{3,}/,'______________'))+'</p>').join('')+'</div>';}).join('')+'</div>':'')
  +'</div>';
  $('wsImg').src=document.querySelector('.hero img').src;document.querySelectorAll('#sheet img[data-img]').forEach(i=>i.src=IMG[i.dataset.img]);})();
 
