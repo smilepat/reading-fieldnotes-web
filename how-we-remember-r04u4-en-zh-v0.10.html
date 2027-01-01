@@ -145,6 +145,12 @@ a.btn{display:inline-block;text-decoration:none;border:1.5px solid var(--green);
 .ws-dense .ws-read.ws-long,.ws-dense .ws-read{font-size:12.5pt;line-height:1.5;padding:8px 12px}
 .ws-dense .ws-wpc .ws-wp{font-size:10.5pt;margin:0 0 3px}.ws-dense .ws-wm li{margin:1px 0}
 .ws-read sup{line-height:0}.ws-read p{break-inside:avoid}.ws-dense .ws-top.ws-topS{grid-template-columns:19% 1fr}
+.ws-fp{overflow:hidden}.ws-fill{display:inline-block;position:relative;min-width:45mm;height:1em}.ws-fill.sen{min-width:80mm}.ws-fill::after{content:"";position:absolute;left:0;bottom:0;width:210mm;border-bottom:1px solid #555}
+.ws-blue .ws-q b:not(:first-child){color:#1f5fbf}
+.ws-wp .ws-pick{display:inline-block;line-height:1.25;margin-top:1px}
+/* Print menu: all pages, or Read A / Read B / Word practice only */
+body[data-print="A"] .ws-part:not([data-part="A"]),body[data-print="B"] .ws-part:not([data-part="B"]),body[data-print="W"] .ws-part:not([data-part="W"]){display:none}
+.pmenu{position:relative;display:inline-block}.pmenu .plist{position:absolute;right:0;top:calc(100% + 4px);z-index:20;display:flex;flex-direction:column;gap:4px;padding:8px;background:#fffdf6;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.15)}.pmenu .plist[hidden]{display:none}.pmenu .plist button{white-space:nowrap;text-align:left}
 /* Word practice stays in one piece: on the last page of Read B when it fits there, else on a new page */
 .ws-end{break-inside:avoid}.ws-wpall{break-inside:avoid;padding-top:14px}
 .ws-nb{white-space:nowrap}.ws-keep{break-inside:avoid;break-after:avoid}.ws h3+.ws-sm{break-after:avoid}
@@ -246,7 +252,7 @@ label.opt.opt-in{display:inline-flex;margin:4px 8px 4px 0;min-width:58px}
 
 <header><div class="wrap">
   <div class="brand">Reading Fieldnotes<small>English first · 中文帮助 on request · Sample v0.10</small></div>
-  <div class="hdr-right"><div class="tools noprint"><button id="teacherBtn">For teachers · 教师用</button><button id="lang" aria-pressed="false">中文帮助：关</button><button id="large" aria-pressed="false">Large text · 大字</button><button id="print">Print · 打印</button></div><div class="credit">Designed &amp; developed by <b>Patrick Hwang</b></div></div>
+  <div class="hdr-right"><div class="tools noprint"><button id="teacherBtn">For teachers · 教师用</button><button id="lang" aria-pressed="false">中文帮助：关</button><button id="large" aria-pressed="false">Large text · 大字</button><span class="pmenu"><button id="print" aria-expanded="false" aria-controls="printList">Print · 打印</button><span class="plist" id="printList" hidden><button data-pp="">All pages · 全部</button><button data-pp="A">Read A</button><button data-pp="B">Read B</button><button data-pp="W">Word practice · 单词练习</button></span></span></div><div class="credit">Designed &amp; developed by <b>Patrick Hwang</b></div></div>
 </div></header>
 
 <div class="wrap">
@@ -564,6 +570,7 @@ label.opt.opt-in{display:inline-flex;margin:4px 8px 4px 0;min-width:58px}
     <h3>Class tools <span class="zh inl" lang="zh-Hans">课堂工具</span></h3>
     <div class="chips">
       <button id="tPrintStudent">Print the student worksheet (blank, English) <span class="zh inl" lang="zh-Hans">打印学生练习单（空白，英文）</span></button>
+      <span class="sub">or only: 只打印：</span><button data-pp="A">Read A</button><button data-pp="B">Read B</button><button data-pp="W">Word practice</button>
       <button id="tPrintTeacher">Print this teacher page <span class="zh inl" lang="zh-Hans">打印教师页</span></button>
       <button id="tClear">Clear saved work on this device <span class="zh inl" lang="zh-Hans">清除本机的学习记录</span></button>
     </div>
@@ -754,7 +761,12 @@ function show(n){cur=n;document.querySelector('.bottom').style.display='';docume
 $('prev').onclick=()=>show(Math.max(0,cur-1));$('next').onclick=()=>show(Math.min(5,cur+1));
 $('lang').onclick=()=>{const off=document.body.classList.toggle('zh-off');$('lang').textContent=off?'中文帮助：关':'中文帮助：开';$('lang').setAttribute('aria-pressed',String(!off));if(!off)zhUsed('switch');};
 $('large').onclick=()=>$('large').setAttribute('aria-pressed',String(document.body.classList.toggle('large')));
-$('print').onclick=()=>window.print();
+const printSheet=p=>{if(p)document.body.dataset.print=p;else delete document.body.dataset.print;window.print();};   // '' = all pages, or 'A' / 'B' / 'W'
+const printMenu=o=>{$('printList').hidden=!o;$('print').setAttribute('aria-expanded',o);};
+$('print').onclick=()=>printMenu($('printList').hidden);
+document.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{printMenu(false);printSheet(b.dataset.pp);});
+document.addEventListener('click',e=>{if(!e.target.closest('.pmenu'))printMenu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('printList').hidden){printMenu(false);$('print').focus();}});
 
 /* ---- 1 explore (English only) ---- */
 $('look').innerHTML=LOOK.map((l,i)=>'<button data-i="'+i+'" aria-pressed="'+S.look.includes(i)+'">'+l[0]+'</button>').join('');
@@ -969,7 +981,7 @@ function drawWP(){if(!$('wpCard'))return;let ok=0,done=0,all=0;
  const secs=WPK,title={A:'A',B:'B',C:'C',D:'D',E:'E',F:'F'};
  card.innerHTML='<h3>Word practice <span class="zh inl" lang="zh-Hans">单词练习</span></h3><p class="sub">The same practice is in the book. Choose, and see if it is right. <span class="zh" lang="zh-Hans">书上也有同样的练习。选一选，看看对不对。</span></p>'
   +secs.map(k=>{const s=WP[k];return '<div class="wp-sec"><h4>'+title[k]+'. '+esc(s.inst).replace(/\bWrite the right word on each line\b/,'Choose the right word for each line').replace('Circle the answer','Tap the answer')+'</h4>'+(s.bank?'<p class="wp-bank">'+s.bank.map(esc).join(' · ')+'</p>':'')
-   +s.items.map((it,i)=>'<div class="wp-row"><span class="wp-n">'+(i+1)+'.</span> '+(!s.bank?esc(it.t)+' <span class="wp-yn" role="group" aria-label="'+k+' '+(i+1)+'">'+['yes','no'].map(v=>'<button type="button" data-wk="'+k+'" data-wi="'+i+'" data-wv="'+v+'" aria-pressed="false">'+v+'</button>').join('')+'</span>'
+   +s.items.map((it,i)=>'<div class="wp-row"><span class="wp-n">'+(i+1)+'.</span> '+(!s.bank?esc(it.t.replace(/\s*\(yes ?\/ ?no\)\s*$/,''))+' <span class="wp-yn" role="group" aria-label="'+k+' '+(i+1)+'">'+['yes','no'].map(v=>'<button type="button" data-wk="'+k+'" data-wi="'+i+'" data-wv="'+v+'" aria-pressed="false">'+v+'</button>').join('')+'</span>'
     :esc(it.t).replace(/_{3,}/,'<select data-wk="'+k+'" data-wi="'+i+'" aria-label="'+k+' '+(i+1)+'"><option value="">– choose –</option>'+s.bank.map(w=>'<option>'+esc(w)+'</option>').join('')+'</select>'))
     +'<span class="wp-fb" id="wpF'+k+i+'" aria-live="polite"></span></div>').join('')+'</div>';}).join('')
   +'<p class="sub" id="wpSum" aria-live="polite"></p>';
@@ -982,9 +994,10 @@ function drawWP(){if(!$('wpCard'))return;let ok=0,done=0,all=0;
  const match=P=>(WMP[P].some(p=>!p.m)?'<div class="ws-pics">'+WMP[P].map((p,k)=>p.m?'':'<figure><img alt="" data-img="'+p.k+'">'+LET[k]+'</figure>').join('')+'</div>':'')+(WMP[P].some(p=>p.m)?'<ul class="ws-means">'+WMP[P].map((p,k)=>p.m?'<li><b>'+LET[k]+'.</b> '+esc(p.m)+'</li>':'').join('')+'</ul>':'')+'<ol class="ws-wm">'+WORDS[P].map(w=>'<li>'+markWord(w.s,w.w,'<b>$&</b>')+' &nbsp;'+'<span class="ws-nb">'+wmLab(P).replace('Picture or meaning:','Letter:')+' ____</span></li>').join('')+'</ol>';   // v0.10: the book's Words A/B (picture letters as in the Answer Key)
  const many=P=>WORDS[P].length>4,long=P=>PARAS[P].join(' ').split(/\s+/).length>140;
  const read=P=>'<div class="ws-read'+(long(P)?' ws-long':'')+'"><h4>'+TITLES[P]+'</h4>'+PARAS[P].map((p,i)=>'<p><sup>'+(i+1)+'</sup> '+esc(p)+'</p>').join('')+'</div>';
- const qs=(list,start)=>list.map((q,i)=>'<div class="ws-q'+(W.compact&&!q.w?' cmp':'')+'"><p><b>'+(start+i)+'.</b> '+q.q+(q.w?(/_{3,}/.test(q.q)?'':' &nbsp; '+(q.pre||'')+(q.pre||q.post?' ____________ ':' <span class="ws-nb">__________________________</span> ')+(q.post||''))+'</p>':'</p><p class="ws-opts">'+q.o.map((o,j)=>'<span>'+(q.short?o:'ABCDE'[j]+'. '+o)+'</span>').join('')+'</p>')+'</div>').join('');
+ const stem=q=>{const t=q.w&&q.pre?q.pre+' …':'';return t&&q.q.endsWith(t)?q.q.slice(0,-t.length).trim():q.q;};   // "…, so …" + "so ____" prints "so" once
+ const qs=(list,start)=>list.map((q,i)=>'<div class="ws-q'+(W.compact&&!q.w?' cmp':'')+'"><p><b>'+(start+i)+'.</b> '+stem(q)+(q.w?(/_{3,}/.test(q.q)?'':(stem(q)===q.q?' &nbsp; ':' ')+(q.pre||'')+(q.pre||q.post?' ____________ ':' <span class="ws-nb">__________________________</span> ')+(q.post||''))+'</p>':'</p> <p class="ws-opts">'+q.o.map((o,j)=>'<span>'+(q.short?o:'ABCDE'[j]+'. '+o)+'</span>').join('')+'</p>')+'</div>').join('');
  const W=U.ws,wsN=W.skillA?6:5;
- $('sheet').innerHTML='<div class="ws'+(long('A')||long('B')?' ws-dense':'')+'">'
+ $('sheet').innerHTML='<div class="ws'+(long('A')||long('B')?' ws-dense':'')+'"><div class="ws-part" data-part="A">'
  +'<div class="ws-head"><b>'+U.label+' · Read A · '+TITLES.A+'</b><span>Name ________________ &nbsp; Date __________</span></div>'
  +'<div class="ws-top'+(many('A')?' ws-topS':'')+'"><img alt="" id="wsImg"><div><h3>1 Look. What can you see? Circle.</h3><p class="ws-opts">'+LOOK.map(l=>'<span>'+l[0]+'</span>').join('')+'</p>'
  +(many('A')?'</div></div><h3>2 Words. '+wmIns('A')+'</h3><div class="ws-wmgrid ws-many">'+match('A')+'</div>':'<h3>2 Words. '+wmIns('A')+'</h3>'+match('A')+'</div></div>')
@@ -996,21 +1009,26 @@ function drawWP(){if(!$('wpCard'))return;let ok=0,done=0,all=0;
   if(!U.orderSkill&&ORD_A)h+=ord();return h;})()
  +(W.skillA?W.skillA():'')
  +'<h3>'+wsN+' Grow a sentence. Circle the right words.</h3>'+BUILD.map((b,i)=>'<p class="ws-build"><b>'+(i+1)+'.</b> '+esc(b.base)+b.slots.map(s=>{const lead=(s.o[0][0].match(/^,?\s*/)||[''])[0];return esc(lead)+'<span class="ws-pick">'+s.o.map(o=>esc(o[0].replace(/^,?\s*/,''))).join(' &nbsp;/&nbsp; ')+'</span>';}).join('')+'.</p>').join('')
- +'<h3>'+(wsN+1)+' Write. '+W.writeQ+'</h3>'+W.write
+ +'<div class="ws-end"><h3>'+(wsN+1)+' Write. '+W.writeQ+'</h3>'+W.write+'</div>'
  +'<div class="ws-end"><h3>More to try. Tell the story in 2 or 3 sentences.</h3><p class="ws-sm">You can start with: First, … &nbsp; Then, … &nbsp; In the end, …</p>'+L(Math.max(2,W.moreLines))
- +'<div class="ws-q"><h3>Think and talk</h3>'+W.talkA+L(W.talkALines)+'</div></div>'
- +'<div class="ws-head pb"><b>'+U.label+' · Read B · '+TITLES.B+'</b><span>Name ________________ &nbsp; Date __________</span></div>'
+ +'<div class="ws-q"><h3>Think and talk</h3>'+W.talkA+L(W.talkALines)+'</div></div></div>'
+ +'<div class="ws-part pb" data-part="B"><div class="ws-head"><b>'+U.label+' · Read B · '+TITLES.B+'</b><span>Name ________________ &nbsp; Date __________</span></div>'
  +'<h3>1 Words. '+wmIns('B')+'</h3><div class="ws-wmgrid'+(many('B')?' ws-many':'')+'">'+match('B')+'</div>'
  +'<h3>2 Read.</h3>'+read('B')+(W.readBNote||'')
  +'<h3>3 Check. Circle A, B or C.</h3>'+qs(QUIZ.B.filter(q=>!q.skill),1)
  +W.skillB({qs,L})
  +(ORD_A?'':keep(W.orderBHead)+'<div class="ws-q"><p>'+(U.orderQ||'Put the events in order.')+' Write '+ORDER.map((_,k)=>k+1).join(', ')+'. (1 = first)</p>'+ORDER.map(o=>'<p class="ws-ord">____ '+o+(U.orderWords?' &nbsp;(______________)':'')+'</p>').join('')+'</div>')
  +'<div class="ws-q"><p><b>Your turn.</b> '+W.ytB+'</p></div>'
- +'<div class="ws-q"><h3>Think and talk</h3>'+W.talkB+L(W.talkBLines)+'</div>'
- +(WP&&WP.A?'<div class="ws-wpall"><div class="ws-head"><b>'+U.label+' · Word practice</b><span>Name ________________ &nbsp; Date __________</span></div>'
+ +'<div class="ws-q"><h3>Think and talk</h3>'+W.talkB+L(W.talkBLines)+'</div></div>'
+ +(WP&&WP.A?'<div class="ws-part ws-wpall" data-part="W"><div class="ws-head"><b>'+U.label+' · Word practice</b><span>Name ________________ &nbsp; Date __________</span></div>'
   +WPK.map(k=>{const s=WP[k];return '<h3>'+k+'. '+esc(s.inst)+'</h3>'+(s.bank?'<p class="ws-opts ws-bank">'+s.bank.map(w=>'<span>'+esc(w)+'</span>').join('')+'</p>':'')
    +'<div class="ws-wpc">'+s.items.map((it,i)=>'<p class="ws-wp"><b>'+(i+1)+'.</b> '+(!s.bank?esc(it.t.replace(/\s*\(yes ?\/ ?no\)\s*$/,''))+' &nbsp; <span class="ws-pick">yes &nbsp;/&nbsp; no</span>':esc(it.t).replace(/_{3,}/,'______________'))+'</p>').join('')+'</div>';}).join('')+'</div>':'')
  +'</div>';
+ // a long answer blank at the end of a prompt runs to the right margin; a sentence answer gets at least 8 cm
+ document.querySelectorAll('#sheet .ws-q p:not(.ws-opts):not(.ws-ord)').forEach(p=>{let e=p;while(e.lastElementChild&&!e.lastChild.textContent.trim())e.lastChild.remove();while(e.lastChild&&e.lastChild.nodeType===1)e=e.lastChild;const t=e.lastChild,m=t&&/_{8,}\s*$/.exec(t.data||'');if(!m)return;
+  const sen=/sentence|\bwhy\b|reason|because|opinion|question/i.test(p.textContent);if(m[0].trim().length<18&&!sen)return;
+  t.data=t.data.slice(0,m.index);const s=document.createElement('span');s.className='ws-fill'+(sen?' sen':'');e.append(s);p.classList.add('ws-fp');});
+ if(/blue word/.test($('sheet').textContent))$('sheet').firstChild.classList.add('ws-blue');
  $('wsImg').src=document.querySelector('.hero img').src;document.querySelectorAll('#sheet img[data-img]').forEach(i=>i.src=IMG[i.dataset.img]);})();
 
 /* ---- when the page is opened again: show the notes that belong to the saved work ---- */
@@ -1030,9 +1048,9 @@ $('tBuild').textContent=BUILD.map(b=>b.base+b.slots.map(s=>s.o.find(o=>o[1])[0])
 $('tExample').textContent=EXAMPLE;
 $('tWP').innerHTML=WPK.map(k=>'<li><b>'+k+':</b> '+WP[k].items.map((it,i)=>(i+1)+' '+esc(String(it.a))).join(' · ')+'</li>').join('');
 $('teacherBtn').onclick=()=>{document.querySelectorAll('.section').forEach(e=>e.hidden=e.id!=='sT');document.querySelectorAll('#steps button').forEach(b=>b.removeAttribute('aria-current'));document.querySelector('.bottom').style.display='none';marks();window.scrollTo(0,0);};
-$('tPrintStudent').onclick=()=>window.print();
+$('tPrintStudent').onclick=()=>printSheet('');
 $('tPrintTeacher').onclick=()=>{document.body.classList.add('print-teacher');window.print();};
-addEventListener('afterprint',()=>document.body.classList.remove('print-teacher'));
+addEventListener('afterprint',()=>{document.body.classList.remove('print-teacher');delete document.body.dataset.print;});
 $('tUnlock').onclick=()=>{S.A.tr=true;S.B.tr=true;save();drawTr('A');drawTr('B');$('tMsg').textContent='Paragraph translations (Read A and Read B) are open on this device.';};
 $('tClear').onclick=()=>{if(!confirm('Clear the saved work on this device?\n清除本机保存的学习记录？'))return;try{localStorage.removeItem(KEY);}catch(e){}
  if(location.protocol==='about:'){$('tMsg').textContent='Cleared. Close this page and open it again to start fresh.';return;}location.reload();};
