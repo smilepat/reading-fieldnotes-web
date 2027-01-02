@@ -660,10 +660,10 @@ const KEY='reading-fieldnotes-r03u3-enzh-v1';
 const U={label:'Homes',unitLabel:'Level 3 Unit 3',slug:'homes',
  skillA:()=>'<div class="card skill"><h3>Reading skill: Why? Feelings</h3><p>Stories tell you how people feel. Ask: Why does she feel this way? The answer is often in the same paragraph.</p><p class="sub"><i>“Why did we move?” she thinks.</i> How does she feel? Sad. Why? She does not like the city.</p><p class="sub"><b>Watch:</b> In paragraph 3, the lights go out, and Lin sits in the dark. How does she feel? The story does not say. But it is dark, and she has no friends here. So I write: Lin feels sad and alone. <span class="zh" lang="zh-Hans">故事会告诉我们人物的感受。问一问：她为什么会有这种感受？答案常常就在同一段里。</span></p><p class="sub">Answer the questions about Lin (8–10).</p></div>',
  ytAq:{html:'<p>How does Mei feel when she comes to Lin’s door? Write one word and one reason from the story.</p><p class="qh" id="qhAy"></p><label><input class="ytin" id="ytAq" type="text" autocomplete="off" style="width:min(100%,520px)" aria-label="How does Mei feel? One word and one reason"></label>',
-  hint:'读一读第 3 段 Mei 说的话。她说话的样子像是什么心情？为什么？',test:t=>/\b(happy|glad|friendly|kind|good)\b/.test(t),why:'Mei is happy and friendly: she brings a light and asks Lin to come for cookies.',zwhy:'Mei 很开心、很友好：她带来了灯，还请 Lin 去吃饼干。',p:3,part:'A'},
+  hint:'读一读第 3 段 Mei 说的话。她说话的样子像是什么心情？为什么？',open:true,test:t=>/\b(happy|glad|friendly|kind|good)\b/.test(t),why:'Mei is happy and friendly: she brings a light and asks Lin to come for cookies.',zwhy:'Mei 很开心、很友好：她带来了灯，还请 Lin 去吃饼干。',p:3,part:'A'},
  skillB:()=>'<div class="card skill"><h3>Reading skill: Main idea · the whole text</h3><p>Each paragraph has a main idea. The whole text has a main idea, too. Often you find it in the title and at the start of the text.</p><p class="sub"><b>Watch:</b> I read paragraph 1. It tells me where the tower is, how high it goes, and when people finished it. All the sentences are about one thing. So I write: Paragraph 1 is about one very high tower by the river in Shanghai. <span class="zh" lang="zh-Hans">每一段有一个主要意思，整篇短文也有一个主要意思。它常常在标题和短文开头。</span></p><p class="sub">Match paragraphs 2, 3, 4, and 5 with a main idea (8–11). One idea is extra. Then look at the title and paragraph 1, and finish the main idea of the whole text (12–13).</p><ol class="ideas"><li><b>a.</b> The tower is made of steel, not wood, on land that was once fields.</li><li><b>b.</b> The air between two walls keeps the rooms warm in winter and cool in summer.</li><li><b>c.</b> The tower is like a group of small villages.</li><li><b>d.</b> The tower stands well in strong winds, and from the top the city looks flat.</li><li><b>e.</b> Towers are not safe in a storm.</li></ol></div>',
  ytB:{html:'<p>Paragraph 3 has a smaller idea about winter. Write it.</p><p class="qh" id="qhBy"></p><label><input class="ytin" id="ytB" type="text" autocomplete="off" style="width:min(100%,520px)" aria-label="The smaller idea about winter"></label>',
-  hint:'在第 3 段找 winter 这个词，读一读那一句。',test:t=>/winter/.test(t)&&/(warm|cold)/.test(t),why:'Paragraph 3 says, “In winter, the glass is cold, but the rooms are warm.”',zwhy:'第 3 段：冬天，玻璃是冷的，可是房间很暖和。',p:3,note:'Your turn (smaller idea)'},
+  hint:'在第 3 段找 winter 这个词，读一读那一句。',open:true,test:t=>/winter/.test(t)&&/(warm|cold)/.test(t),why:'Paragraph 3 says, “In winter, the glass is cold, but the rooms are warm.”',zwhy:'第 3 段：冬天，玻璃是冷的，可是房间很暖和。',p:3,note:'Your turn (smaller idea)'},
  order:{why:'Lin’s family moves to a big city → Lin can’t sleep because of the noise → Mei comes with a camping light → Lin plays basketball with Mei every evening.',zwhy:'先搬到大城市，然后因为噪音睡不着，接着 Mei 拿着灯来了，最后 Lin 每天傍晚和 Mei 打篮球。',p:1},
  story:[['Lin',/\blin\b/],['Mei',/\bmei\b/],['city',/\bcit(y|ies)\b/],['noise',/\bnoise\b/],['neighbor',/\bneighbors?\b/],['basketball',/\bbasketball\b/],['lights',/\blights?\b/]],
  storyHint:['city','noise','neighbor','basketball'],
@@ -833,6 +833,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -870,15 +872,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}

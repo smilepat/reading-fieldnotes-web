@@ -670,10 +670,10 @@ const SKB_LIST='<ol class="ideas"><li><b>a.</b> Bread and Sticks in the North</l
 const U={label:'Food Around the World',unitLabel:'Level 3 Unit 1',slug:'food-around-the-world',
  skillA:()=>'<div class="card skill"><h3>Reading skill: Why? (5): no <i>because</i>, no <i>so</i></h3><p>A story does not always use <i>because</i> or <i>so</i>. Then you need to find the “why” in the sentences near it.</p><p class="sub"><i>“It did not rise!” says Mei. … “The temperature is wrong,” she says.</i> Why did the cake not rise? The temperature of the oven was wrong. The story does not say <i>because</i>, but you can see it.</p><p class="sub"><b>Watch:</b> Paragraph 2 says Tao’s arm hurts. Why? There is no <i>because</i> here. I look at the same sentence: Tao mixes and mixes. So I write: His arm hurts because he mixes for a long time. <span class="zh" lang="zh-Hans">故事里不一定有 because 或 so。这时要在附近的句子里找“为什么”。</span></p><p class="sub">Match what happens (8–10) with why (a–d). One “why” is extra.</p>'+SKA_LIST+'</div>',
  ytAq:{html:'<p>In paragraph 3, Mei plays the video again. Why do you think she does this?</p><p class="qh" id="qhAy"></p><label><input class="ytin" id="ytAq" type="text" autocomplete="off" style="width:min(100%,420px)" aria-label="Why does Mei play the video again?"></label>',
-  hint:'看看第 3 段：Mei 再放一遍视频以后说了什么？',test:t=>/temperature|wrong|problem|mistake|degree/.test(t),why:'She wants to find out what went wrong. (Also good: to check the temperature / to see the problem.)',zwhy:'她想弄清楚哪里出了错（也可以：查一查温度 / 看看问题在哪儿）。',p:3,part:'A'},
+  hint:'看看第 3 段：Mei 再放一遍视频以后说了什么？',open:true,test:t=>/temperature|wrong|problem|mistake|degree/.test(t),why:'She wants to find out what went wrong. (Also good: to check the temperature / to see the problem.)',zwhy:'她想弄清楚哪里出了错（也可以：查一查温度 / 看看问题在哪儿）。',p:3,part:'A'},
  skillB:()=>'<div class="card skill"><h3>Reading skill: Main idea (3): A title</h3><p>A good title tells you the main idea in a few words. Give each paragraph a title. Then you know its main idea.</p><p class="sub"><b>Watch:</b> I read paragraph 1. It shows a meal with sticks and spoons. The last sentence asks a question about one thing that is not there. A good title can ask that question, too. So I write the title: “Where Is the Knife?” <span class="zh" lang="zh-Hans">好的标题用几个词说出主要意思。给每一段起个标题，你就知道它的主要意思了。</span></p><p class="sub">Match paragraphs 2, 3, 4, and 5 with a title. One title is extra.</p>'+SKB_LIST+'</div>',
  ytB:{html:'<p>Write your own short title for the whole text.</p><p class="qh" id="qhBy"></p><label><input class="ytin" id="ytB" type="text" autocomplete="off" style="width:min(100%,520px)" aria-label="Your title for the whole text"></label>',
-  hint:'整篇短文讲的是什么？用几个英语单词写一个标题。',test:t=>{const w=t.trim().split(/\s+/).filter(x=>/[a-z]/i.test(x));return w.length>=2&&w.length<=10;},why:'Any short title about the text is fine, for example: Two Sticks, No Knife / Eating with Sticks.',zwhy:'只要是关于这篇短文的短标题都可以，例如 Two Sticks, No Knife。',p:1,note:'Your turn (a title)'},
+  hint:'整篇短文讲的是什么？用几个英语单词写一个标题。',open:true,test:t=>{const w=t.trim().split(/\s+/).filter(x=>/[a-z]/i.test(x));return w.length>=2&&w.length<=10;},why:'Any short title about the text is fine, for example: Two Sticks, No Knife / Eating with Sticks.',zwhy:'只要是关于这篇短文的短标题都可以，例如 Two Sticks, No Knife。',p:1,note:'Your turn (a title)'},
  order:{why:'The friends mix eggs, sugar, milk and flour → Mei’s mother opens the oven, and the cake did not rise → Tao cuts the cake into long sticks → Father tastes a cake stick in the hot milk.',zwhy:'先搅拌鸡蛋、糖、牛奶和面粉，再由 Mei 的妈妈打开烤箱，发现蛋糕没发起来，然后 Tao 把蛋糕切成长条，最后爸爸蘸着热牛奶尝蛋糕条。',p:4},
  story:[['Mei',/\bmei\b/],['Kai',/\bkai\b/],['Tao',/\btao\b/],['cake',/\bcakes?\b/],['oven',/\bovens?\b/],['temperature',/\btemperature\b/],['milk',/\bmilk\b/]],
  storyHint:['cake','oven','temperature','milk'],
@@ -843,6 +843,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -880,15 +882,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}

@@ -661,7 +661,7 @@ const QUIZ={
   {skill:1,w:true,q:'How many members did the group have in June?',pre:'',post:'',accept:/^(seven|7)( members)?$/,zq:'在第一列找 June，横着读到 Members。',p:0,why:'The June row says 7 members.',zwhy:'横着读 June 这一行。'},
   {skill:1,w:true,q:'In which month did the group raise the most money?',pre:'',post:'',accept:/^(in )?december$/,zq:'竖着读 Money raised 这一列，找最大的数。',p:0,why:'December has 200 yuan. That is the most.',zwhy:'竖着读最后一列，数字最大的是哪个月？'},
   {skill:1,w:true,q:'Which projects did not raise any money? ____ and ____',pre:'',post:'',accept:t=>/park/.test(t)&&/stor(y|ies)/.test(t)&&!/(cookie|blanket)/.test(t),zq:'竖着读 Money raised 这一列，找写着 0 yuan 的两行，再看它们的 Project。',p:0,why:'The March and June rows say 0 yuan: cleaned the park, and read stories to sick children.',zwhy:'写着 0 yuan 的两行是哪两个项目？'},
-  {skill:1,w:true,q:'Look at the “Members” column. What happened to the group over the year?',pre:'',post:'',accept:t=>/(bigger|grew|grow|larger|more members|got more|went up|more and more)/.test(t),zq:'竖着读 Members 这一列：4、7、9、15。数字怎么变？',p:0,why:'The members go from 4 to 7, 9, and 15. The group got bigger.',zwhy:'成员人数一直在增加。'},
+  {skill:1,w:true,q:'Look at the “Members” column. What happened to the group over the year?',pre:'',post:'',open:true,accept:t=>/(bigger|grew|grow|larger|more members|got more|went up|more and more)/.test(t),zq:'竖着读 Members 这一列：4、7、9、15。数字怎么变？',p:0,why:'The members go from 4 to 7, 9, and 15. The group got bigger.',zwhy:'成员人数一直在增加。'},
   {skill:1,w:true,q:'How much money did the group raise in the whole year?',pre:'',post:'',accept:/^320( yuan)?$/,zq:'把 Money raised 这一列的数字加起来。',p:0,why:'0 + 0 + 120 + 200 = 320 yuan.',zwhy:'把最后一列的四个数加起来。'}]};
 const ORDER=['Kai asks his class to share blankets.','Kai hears about the kitchen on the radio.','The old man takes a blue blanket.','Kai cuts bread, and Mei serves soup.'];   // made for this page (the book's Skill A is The Same or Different?)
 const ORDER_KEY='3,1,4,2';
@@ -676,7 +676,7 @@ const TABLEA='<style>.tt.tl td,.tt.tl th{text-align:left}</style><table class="t
 const U={label:'Helping Hands',unitLabel:'Level 4 Unit 1',slug:'helping-hands',
  skillA:()=>'<div class="card skill"><h3>Reading skill: The same or different?</h3><p>You can also look at one person at two times. Is the person the same, or different? Words like <i>at first</i>, <i>then</i>, and <i>now</i> help you.</p><p class="sub"><b>Watch:</b> I look at the old man in paragraph 3, not at Kai. When he sits down, his hands are red and cold. Then he eats hot soup, his first hot food today, and he feeds a small dog. So I write: At first he was cold and hungry, but then he had hot food. <span class="zh" lang="zh-Hans">也可以看同一个人在两个时候的样子：他前后一样，还是不一样？at first、then、now 这样的词能帮助你。</span></p><p class="sub">Read the story again. Complete the table about Kai (8–12). Then answer 13.</p>'+TABLEA+'</div>',
  ytAq:{html:'<p>In paragraph 3, Kai did not look at the people at the kitchen at first. What did he do then? Write one sentence.</p><p class="qh" id="qhAy"></p><label><input class="ytin" id="ytAq" type="text" autocomplete="off" style="width:min(100%,520px)" aria-label="One sentence: what Kai did then"></label>',
-  hint:'读第 3 段：老人坐下以后，Kai 对他做了什么、说了什么？',test:t=>/\b(ask|asked|talk|talked|spoke|speak|said|says)\b/.test(t)&&/(man|soup|him|he )/.test(t),why:'Paragraph 3 says, “‘Is the soup good?’ Kai asked.” For example: He asked the man, “Is the soup good?” (also: He talked to the old man.)',zwhy:'老人坐下以后，Kai 问他：“汤好喝吗？”然后他们聊了起来。',p:3,part:'A'},
+  hint:'读第 3 段：老人坐下以后，Kai 对他做了什么、说了什么？',open:true,test:t=>/\b(ask|asked|talk|talked|spoke|speak|said|says)\b/.test(t)&&/(man|soup|him|he )/.test(t),why:'Paragraph 3 says, “‘Is the soup good?’ Kai asked.” For example: He asked the man, “Is the soup good?” (also: He talked to the old man.)',zwhy:'老人坐下以后，Kai 问他：“汤好喝吗？”然后他们聊了起来。',p:3,part:'A'},
  skillB:()=>'<div class="card skill"><h3>Reading skill: Read a table</h3><p>A table can show how a thing changes over time. Read down each column and look for the change. Do the numbers go up or down?</p><p class="sub"><b>Watch:</b> I read down the “Month” column. Each row is three months after the row before. So I write: The group did one project about every three months. <span class="zh" lang="zh-Hans">表格可以显示一样东西怎样随着时间变化。竖着读每一列，找一找变化：数字是变大了，还是变小了？</span></p>'+TABLE+'<p class="sub">Use the table. Answer the questions (8–12).</p></div>',
  ytB:{html:'<p>Between which two months did the group get the most new members?</p><p class="qh" id="qhBy"></p><label><input class="ytin" id="ytB" type="text" autocomplete="off" style="width:min(100%,420px)" aria-label="Between which two months did the group get the most new members?"></label>',
   hint:'竖着读 Members 这一列，算一算每两行之间多了几个人。',test:t=>(/sept/.test(t)&&/dec/.test(t))||/\b(six|6) new members?\b/.test(t),why:'4 → 7 is 3 more, 7 → 9 is 2 more, and 9 → 15 is 6 more. So: between September and December (six new members).',zwhy:'4 到 7 多了 3 人，7 到 9 多了 2 人，9 到 15 多了 6 人。',p:0,note:'Your turn (two months)'},
@@ -849,6 +849,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -886,15 +888,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}

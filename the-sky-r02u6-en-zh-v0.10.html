@@ -648,7 +648,7 @@ const KEY='reading-fieldnotes-r02u6-enzh-v1';
 const U={label:'The Sky',unitLabel:'Level 2 Unit 6',slug:'the-sky',
  skillA:()=>'<div class="card skill"><h3>Reading skill: Guess the word</h3><p>Sometimes a person in a story tells you the word. Sometimes no one tells you. Then read the sentences near the word.</p><p class="sub"><i>People go up to space in a rocket. A rocket is a ship for space.</i> → Grandfather tells us: a rocket is a ship for space.</p><p class="sub"><b>Watch:</b> I do not know <i>lie</i>. They “lie on the cool grass and look up at the sky.” Their backs are on the grass. So <i>lie</i> means your body is flat on the grass. <span class="zh" lang="zh-Hans">有时故事里的人会告诉你生词的意思；没人告诉你时，就读一读生词附近的句子。</span></p><p class="sub">Find the words in the story. What do they mean? Choose the answer.</p></div>',
  ytAq:{html:'<p>“She stops at forty.” Are there only forty stars? What does this tell you? Write a short answer.</p><p class="qh" id="qhAy"></p><label><input class="ytin" id="ytAq" type="text" autocomplete="off" style="width:min(100%,420px)" aria-label="Are there only forty stars? A short answer"></label>',
-  hint:'Mei 为什么数到四十就停下了？读一读她前面说的话。',test:t=>/\b(no|too many|more than|many|can'?t count|cannot count|lots)\b/.test(t)&&!/^yes\b/.test(t),why:'Mei says, “I can’t count them.” There are too many stars to count, more than forty.',zwhy:'Mei 说她数不过来，星星太多了，不止四十颗。',p:2,part:'A'},
+  hint:'Mei 为什么数到四十就停下了？读一读她前面说的话。',open:true,test:t=>/\b(no|too many|more than|many|can'?t count|cannot count|lots)\b/.test(t)&&!/^yes\b/.test(t),why:'Mei says, “I can’t count them.” There are too many stars to count, more than forty.',zwhy:'Mei 说她数不过来，星星太多了，不止四十颗。',p:2,part:'A'},
  skillB:()=>'<div class="card skill"><h3>Reading skill: Find it fast</h3><p>Some numbers are not written in words. They look like this: 8, 24, 365. Your eyes can find them very fast in a text.</p><p class="sub"><b>Watch:</b> I look for a number near <i>sun</i>. I find “about 8 minutes ago.” So the light on my hand left the sun 8 minutes ago. <span class="zh" lang="zh-Hans">有些数字不是用英文单词写的，而是写成 8、24、365 这样。眼睛在文中能很快找到它们。</span></p><p class="sub">Find the answers in the text fast. Write a number and a word on each line.</p></div>',
  ytB:{html:'<p>Find a number near <i>moon</i>. How long does moonlight take to get to the earth? Write a number and a word.</p><p class="qh" id="qhBy"></p><label>about <input class="ytin" id="ytB" type="text" autocomplete="off" aria-label="How long does moonlight take? about ..."></label>',
   hint:'在讲月亮的那一段里快速找数字。',test:t=>/^(about )?(1|one) seconds?$/.test(t.replace(/[.!?]+$/,'')),why:'Paragraph 3 says, “in about 1 second.”',zwhy:'第 3 段：in about 1 second.',p:3,note:'Your turn (moonlight)'},
@@ -821,6 +821,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -858,15 +860,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}

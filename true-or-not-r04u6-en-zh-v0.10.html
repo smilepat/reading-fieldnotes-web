@@ -680,7 +680,7 @@ const U={label:'True or Not?',unitLabel:'Level 4 Unit 6',slug:'true-or-not',
   hint:'读第 6 段 Kai 说的话。哪一句是他的想法或感觉，不能去检查？',test:t=>/easy to forgive/.test(t)||/respect that/.test(t),why:'“It is easy to forgive you.” This is how Kai feels. (Also: “I respect that.”)',zwhy:'“原谅你很容易”是 Kai 的感觉，是看法。',p:6,part:'A'},
  skillB:()=>'<div class="card skill"><h3>Reading skill: Why is this paragraph here?</h3><p>Some words at the start of a paragraph show its purpose. A question shows that the writer wants you to think. <i>Today</i> shows that the writer moves from the past to now. Inside a paragraph, a word like <i>because</i> shows that a reason is coming.</p><p class="sub"><b>Watch:</b> First I look at the first words of each paragraph. They often show the purpose of the whole paragraph. A sentence inside a paragraph has a purpose, too. In paragraph 4, I read, “This is common, because more visits provide more advertisement money for the owner of the website.” The word <i>because</i> is not at the start of the paragraph, but it still shows a purpose. It tells me that a reason is coming. So the purpose of this sentence is to explain why false stories and advertisements go together. But this is only one sentence. For the purpose of paragraph 4, I go back to its first words. <span class="zh" lang="zh-Hans">段落开头的词常常说明这一段的作用。问题说明作者想让你思考；Today 说明作者从过去转到现在；段落里的 because 说明后面是原因。</span></p><p class="sub">Match each paragraph with its purpose (8–12). One purpose is extra. Then answer 13.</p><ul class="klist" style="text-align:left"><li>a. It explains why so many people believed the movie.</li><li>b. It tells you what to do before you share, and it finishes the old story.</li><li>c. It tells a true story from the past.</li><li>d. It tells the history of spaghetti in Italy.</li><li>e. It moves from the old movie to false stories on the internet.</li><li>f. It shows how the movie mixed true facts, an opinion, and a false sentence.</li></ul></div>',
  ytB:{html:'<p>In paragraph 3, why does the writer say “Switzerland is real”? Write one short sentence.</p><p class="qh" id="qhBy"></p><label><input class="ytin" id="ytB" type="text" autocomplete="off" style="width:min(100%,520px)" aria-label="Why the writer says Switzerland is real"></label>',
-  hint:'第 3 段说短片把什么和什么混在一起？“瑞士是真的”属于哪一种？',test:t=>/\b(true|real)\b/.test(t)&&/\b(fact|facts|example|movie|film|part)\b/.test(t),why:'It gives an example of a true fact in the movie. (Also: It shows that the movie had some true facts in it.)',zwhy:'这是短片里真的事实的一个例子。',p:3,note:'Your turn (Switzerland is real)'},
+  hint:'第 3 段说短片把什么和什么混在一起？“瑞士是真的”属于哪一种？',open:true,test:t=>/\b(true|real)\b/.test(t)&&/\b(fact|facts|example|movie|film|part)\b/.test(t),why:'It gives an example of a true fact in the movie. (Also: It shows that the movie had some true facts in it.)',zwhy:'这是短片里真的事实的一个例子。',p:3,note:'Your turn (Switzerland is real)'},
  order:{why:'A message about Kai reaches Mei’s phone → Mei asks Lucy, “Did you see Kai break it?” → the teacher tells the truth about the microscope → Mei gives Kai her orange.',zwhy:'消息传到 Mei 的手机 → Mei 问 Lucy 有没有看见 → 老师说出显微镜的真相 → Mei 把橙子给了 Kai。',p:1},
  story:[['Kai',/\bkai\b/],['Mei',/\bmei\b/],['microscope',/\bmicroscopes?\b/],['message',/\bmessages?\b/],['teacher',/\bteachers?\b/],['truth',/\b(truth|true)\b/],['Lucy',/\blucy\b/]],
  storyHint:['message','microscope','truth','teacher'],
@@ -850,6 +850,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -887,15 +889,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}

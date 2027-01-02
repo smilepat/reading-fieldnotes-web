@@ -638,7 +638,7 @@ const U={label:'A Day to Remember',unitLabel:'Level 1 Unit 7',slug:'a-day-to-rem
   hint:'his 指男孩或男人的。看看前一句说的是谁。',test:t=>/\bkai\b/.test(t.replace(/[’]/g,"'")),why:'His = of a boy or a man. The sentence before is about Kai, so his bag = Kai’s bag.',zwhy:'his 指男孩或男人的。前一句说的是 Kai，所以是 Kai 的包。',p:2,part:'A',note:'Your turn (whose bag?)'},
  skillB:()=>'<div class="card skill"><h3>Reading skill: Match the picture and the text</h3><p>Some texts tell you how to make a thing. Pictures show each step. Read the step. Then find its picture.</p><p class="sub"><b>Watch:</b> I read, “You need paper, a pencil, and paint.” This is a list, not a step. I do not look for a picture here. The first step comes after the list. <span class="zh" lang="zh-Hans">有的文章教你怎样做一样东西，每幅图表示一个步骤。读一个步骤，再找出它的图。“你需要纸、铅笔和颜料”只是要准备的东西，不是步骤，不用找图；第一步在它后面。</span></p><p class="sub">Read the sentences from the text. Match each sentence with a picture (a–d).</p><div class="wm-pics">'+SKB.map(picFig).join('')+'</div></div>',
  ytB:{html:'<p>The paint is not wet now. What do you do next?</p><p class="qh" id="qhBy"></p><label><input class="ytin" id="ytB" type="text" autocomplete="off" style="width:min(320px,80vw)" aria-label="What do you do next?"></label>',
-  hint:'颜料干了，贺卡做好了。接下来做什么？看最后一段。',test:t=>/\bgive\b/.test(t)&&/\b(family|card|it)\b/.test(t),why:'Paragraph 5 says, “Now give your paper card to your family.”',zwhy:'第 5 段说：现在把你做的纸贺卡送给家人。',p:5,note:'Your turn (what next?)'},
+  hint:'颜料干了，贺卡做好了。接下来做什么？看最后一段。',open:true,test:t=>/\bgive\b/.test(t)&&/\b(family|card|it)\b/.test(t),why:'Paragraph 5 says, “Now give your paper card to your family.”',zwhy:'第 5 段说：现在把你做的纸贺卡送给家人。',p:5,note:'Your turn (what next?)'},
  order:{why:'Mei’s mother makes a big cake → Grandfather opens the present: a warm hat → he reads Kai’s card → they eat cake and dance.',zwhy:'Mei 的妈妈先做了大蛋糕；爷爷打开礼物，是一顶暖和的帽子；他读了 Kai 的贺卡；最后大家吃蛋糕、跳舞。',p:3},
  story:[['Mei',/\bmei\b/],['Kai',/\bkai\b/],['Grandfather',/\bgrandfather\b/],['party',/\bpart(y|ies)\b/],['cake',/\bcakes?\b/],['present',/\bpresents?\b/],['card',/\bcards?\b/],['hat',/\bhats?\b/]],
  storyHint:['party','cake','present','card'],
@@ -810,6 +810,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -847,15 +849,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}

@@ -648,7 +648,7 @@ const U={label:'At the Market',unitLabel:'Level 2 Unit 2',slug:'at-the-market',
   hint:'快速找 flowers 这个词，再读一读后面的话。',test:t=>/^(three|3)( coins)?$/.test(t.replace(/[.!?]+$/,'')),why:'Paragraph 4 says, “‘How much?’ … ‘Three coins,’ says the man.”',zwhy:'第 4 段：卖花的人说 Three。',p:4,part:'A'},
  skillB:()=>'<div class="card skill"><h3>Reading skill: Follow the order</h3><p>Order words (<i>first</i>, <i>next</i>, <i>then</i>, <i>last</i>) show the order. Times of day show the order, too: <i>at breakfast</i> comes before <i>at dinner</i>.</p><p class="sub"><b>Watch:</b> The text says, “You take a bag and put two coins in the box.” So I take the bag first, and the money goes in the box next. <span class="zh" lang="zh-Hans">first、next、then、last 这些词能表示顺序，一天里的时间也能表示顺序：at breakfast（早饭时）在 at dinner（晚饭时）前面。</span></p><p class="sub">Read the text again. Put the sentences in order. 1 = first. Then choose the time word or order word from the text.</p></div>',
  ytB:{html:'<p>In the summer months, what comes first: the farmer sells tomatoes, or she has too many? Write one sentence.</p><p class="qh" id="qhBy"></p><label><input class="ytin" id="ytB" type="text" autocomplete="off" style="width:min(100%,420px)" aria-label="What comes first? One sentence"></label>',
-  hint:'读一读第 5 段，注意 So 这个词。',test:t=>{const a=t.indexOf('too many'),b=t.search(/\bsells?\b/);return a>=0&&(b<0||a<b);},why:'Paragraph 5 says, “she has too many tomatoes for her family. So she sells them.” First she has too many, then she sells them.',zwhy:'第 5 段：她的西红柿太多了，所以才拿去卖。先是太多，然后才卖。',p:5,note:'Your turn (what comes first?)'},
+  hint:'读一读第 5 段，注意 So 这个词。',open:true,test:t=>{const a=t.indexOf('too many'),b=t.search(/\bsells?\b/);return a>=0&&(b<0||a<b);},why:'Paragraph 5 says, “she has too many tomatoes for her family. So she sells them.” First she has too many, then she sells them.',zwhy:'第 5 段：她的西红柿太多了，所以才拿去卖。先是太多，然后才卖。',p:5,note:'Your turn (what comes first?)'},
  order:{why:'Early in the morning, the farmer gets vegetables from her field → then she takes them to the stand → all day, people put money in the box → at night, the farmer looks at the money.',zwhy:'一大早摘菜（early in the morning），然后拿到货摊（then），一整天有人放钱（all day），晚上农民来看钱（at night）。',p:2},
  story:[['Mei',/\bmei\b/],['mother',/\bmother\b/],['market',/\bmarkets?\b/],['apples',/\bapples?\b/],['eggs',/\beggs?\b/],['flowers',/\bflowers?\b/],['money',/\bmoney\b/]],
  storyHint:['market','apples','flowers','money'],
@@ -818,6 +818,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -855,15 +857,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}

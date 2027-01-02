@@ -658,9 +658,9 @@ const QUIZ={
   {q:'Why does the writer tell us about the building at the South Pole in paragraph 5?',zq:'作者为什么在第 5 段写南极点的那座大楼？',o:['to show that people still go there and learn about the ice','to explain how to build a house in the cold','to show that Scott won the race'],a:0,p:5,why:'Today scientists live and work there, and they discover new facts about the ice.',zwhy:'今天仍有科学家住在那里，研究冰。'},
   {skill:1,w:true,q:'In Scott’s plan, the men pulled the food and tents with ropes for the last weeks, so …',pre:'so',post:'',accept:/^(so )?(they|the men|scott's men) (were|was|went) (very |too )?slow(ly)?$|^(very )?slow$/,zq:'读一读第 3 段。斯科特的队员自己拉东西，结果怎样？',p:3,why:'Paragraph 3 says, “so they were slow.”',zwhy:'第 3 段：所以他们走得很慢。'},
   {skill:1,w:true,q:'The teams melted snow because they needed …',pre:'they needed',post:'',accept:/^(some |hot |drinking )?water( to drink)?$/,zq:'读一读第 3 段最后一句。',p:3,why:'Paragraph 3 says, “They melted snow for water.”',zwhy:'第 3 段：他们把雪融化当水用。'},
-  {skill:1,w:true,q:'Why was Amundsen’s team faster?',pre:'',post:'',accept:t=>/\bdogs?\b/.test(t),zq:'读一读第 3 段，比较两支队伍的计划。',p:3,why:'Paragraph 3 says, “In Amundsen’s plan, dogs pulled the food and tents.” Scott’s men pulled them, so they were slow.',zwhy:'阿蒙森的队用狗拉食物和帐篷；斯科特的队员自己拉，所以慢。'},
-  {skill:1,w:true,q:'Why did Scott’s men find a flag of Norway at the pole?',pre:'',post:'',accept:t=>/(amundsen|norway|norwegian|other team)/.test(t)&&/(before|first|earlier|34|thirty-four|already|won)/.test(t),zq:'读一读第 2 段的第二句。',p:2,why:'Paragraph 2 says, “Amundsen and four men from Norway … were there 34 days before.”',zwhy:'阿蒙森和四个挪威人 34 天前就到过那里了。'},
-  {skill:1,w:true,q:'Why do the scientists at the pole send videos home, do you think?',pre:'',post:'',accept:t=>t.split(/\s+/).length>=3&&/(show|discover|new|fact|famil|far|miss|see|tell|learn|home)/.test(t),zq:'读一读第 5 段，想一想他们在那里做什么。',p:5,why:'Paragraph 5 says they discover new facts about the ice. So they want to show people at home the new things they discover. (Also good: their families are far away.)',zwhy:'他们在那里发现关于冰的新知识，想让家里的人也看到。（也可以说：家人离得很远。）'}]};
+  {skill:1,w:true,q:'Why was Amundsen’s team faster?',pre:'',post:'',open:true,accept:t=>/\bdogs?\b/.test(t),zq:'读一读第 3 段，比较两支队伍的计划。',p:3,why:'Paragraph 3 says, “In Amundsen’s plan, dogs pulled the food and tents.” Scott’s men pulled them, so they were slow.',zwhy:'阿蒙森的队用狗拉食物和帐篷；斯科特的队员自己拉，所以慢。'},
+  {skill:1,w:true,q:'Why did Scott’s men find a flag of Norway at the pole?',pre:'',post:'',open:true,accept:t=>/(amundsen|norway|norwegian|other team)/.test(t)&&/(before|first|earlier|34|thirty-four|already|won)/.test(t),zq:'读一读第 2 段的第二句。',p:2,why:'Paragraph 2 says, “Amundsen and four men from Norway … were there 34 days before.”',zwhy:'阿蒙森和四个挪威人 34 天前就到过那里了。'},
+  {skill:1,w:true,q:'Why do the scientists at the pole send videos home, do you think?',pre:'',post:'',open:true,accept:t=>t.split(/\s+/).length>=3&&/(show|discover|new|fact|famil|far|miss|see|tell|learn|home)/.test(t),zq:'读一读第 5 段，想一想他们在那里做什么。',p:5,why:'Paragraph 5 says they discover new facts about the ice. So they want to show people at home the new things they discover. (Also good: their families are far away.)',zwhy:'他们在那里发现关于冰的新知识，想让家里的人也看到。（也可以说：家人离得很远。）'}]};
 const ORDER=['They went over a river on a small bridge of wood and rope.','They reached the top, and the friends cheered.','They began their journey in a village.','The guide stopped, because a cold cloud came down.'];   // made for this page (the book's Skill A is Skim)
 const ORDER_KEY='2,4,1,3';
 const BUILD=[
@@ -845,6 +845,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -882,15 +884,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}

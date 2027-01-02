@@ -642,10 +642,10 @@ const U={label:'Stories and Movies',unitLabel:'Level 2 Unit 4',slug:'stories-and
  orderWords:['on the bus','at home','at night','in the morning'],orderWKey:'at night,on the bus,in the morning,at home',
  skillA:()=>'<div class="card skill"><h3>Reading skill: Follow the order</h3><p>Order words show the parts of a story. Other words tell you the place or the time of each part: <i>at school</i>, <i>before lunch</i>, <i>at night</i>.</p><p class="sub"><b>Watch:</b> I read, “Every week, Mei borrows a book from the school library.” <i>Every week</i> tells me the time. <i>From the school library</i> tells me the place. <span class="zh" lang="zh-Hans">表示顺序的词告诉我们故事的各个部分，还有些词告诉我们每一部分发生的地点或时间，比如 at school、before lunch、at night。</span></p><p class="sub">Read the story again. Put the sentences in order. 1 = first. Then choose the place or the time from the story.</p></div>',
  ytAq:{html:'<p>What does Mei do last in the story? Write one sentence.</p><p class="qh" id="qhAy"></p><label><input class="ytin" id="ytAq" type="text" autocomplete="off" style="width:min(100%,420px)" aria-label="What does Mei do last? One sentence"></label>',
-  hint:'读一读第 4 段的最后两句。Mei 写好新的一页以后，又做了什么？',test:t=>/\bshow(s|ed|ing)?\b|\bteacher\b/.test(t),why:'Paragraph 4 says, “Then they show the new page to the library teacher.” This is the last thing Mei does.',zwhy:'第 4 段：然后他们把新写的这一页拿给图书馆老师看。这是 Mei 最后做的事。',p:4,part:'A'},
+  hint:'读一读第 4 段的最后两句。Mei 写好新的一页以后，又做了什么？',open:true,test:t=>/\bshow(s|ed|ing)?\b|\bteacher\b/.test(t),why:'Paragraph 4 says, “Then they show the new page to the library teacher.” This is the last thing Mei does.',zwhy:'第 4 段：然后他们把新写的这一页拿给图书馆老师看。这是 Mei 最后做的事。',p:4,part:'A'},
  skillB:()=>'<div class="card skill"><h3>Reading skill: Guess the word</h3><p>Sometimes a word has no “is” sentence after it. Then read the next sentence. It tells you more about the word.</p><p class="sub"><i>Tao makes a dog out of clay. He makes its legs and head with his hands.</i> → Clay is a soft thing for making animals.</p><p class="sub"><b>Watch:</b> I do not know <i>seconds</i>. The dog walks for “two seconds” in the movie, but the work takes many hours. So a second is a very short time. <span class="zh" lang="zh-Hans">有时生词后面没有 is 句子来解释。这时读一读下一句，它会告诉你更多关于这个词的信息。</span></p><p class="sub">Read the sentences. What does the blue word mean? Choose the answer.</p></div>',
  ytB:{html:'<p>“Hands move its leg <b>a little</b>, and a camera takes one picture.” What does <i>a little</i> mean here? Write a short answer.</p><p class="qh" id="qhBy"></p><label><input class="ytin" id="ytB" type="text" autocomplete="off" style="width:min(100%,420px)" aria-label="What does a little mean here? A short answer"></label>',
-  hint:'一秒钟要拍十二张照片。每次挪动小狗的腿，挪得多还是少？',test:t=>/\b(not much|not a lot|not far|small|short|bit)\b/.test(t),why:'For one second there are twelve pictures, so the leg moves only a small bit each time: not much.',zwhy:'一秒要拍十二张，每次只挪一点点，a little 是“一点点”。',p:2,note:'Your turn (a little)'},
+  hint:'一秒钟要拍十二张照片。每次挪动小狗的腿，挪得多还是少？',open:true,test:t=>/\b(not much|not a lot|not far|small|short|bit)\b/.test(t),why:'For one second there are twelve pictures, so the leg moves only a small bit each time: not much.',zwhy:'一秒要拍十二张，每次只挪一点点，a little 是“一点点”。',p:2,note:'Your turn (a little)'},
  order:{why:'On the bus, Mei reads ten pages → at home, she reads thirty pages → at night, she reads and reads → in the morning, she runs to the library.',zwhy:'先在公交车上读十页（on the bus），再在家读三十页（at home），晚上一直读（at night），第二天早上跑去图书馆（in the morning）。',p:2},
  story:[['Mei',/\bmei\b/],['Tao',/\btao\b/],['library',/\blibrar(y|ies)\b/],['page',/\bpages?\b/],['book',/\bbooks?\b/],['story',/\bstor(y|ies)\b/],['end',/\bend\b/]],
  storyHint:['library','page','end','Tao'],
@@ -815,6 +815,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -852,15 +854,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}

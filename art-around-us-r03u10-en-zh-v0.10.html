@@ -676,7 +676,7 @@ const U={label:'Art Around Us',unitLabel:'Level 3 Unit 10',slug:'art-around-us',
   hint:'主要意思是：Mei 不需要钱也能做出好作品。读一读第 4 段里 Mei 和画家的对话，找一句能说明这一点的话，照原文写下来。',test:t=>/every colou?r is a (real |fresh )?leaf/.test(t),why:'Every color is a real leaf from the park.',zwhy:'Every color is a real leaf from the park.（每一种颜色都是公园里一片真正的叶子。）她不用买颜料，叶子是免费的。',p:4,part:'A'},
  skillB:()=>'<div class="card skill"><h3>Reading skill: The same or different?</h3><p>The word <i>both</i> tells you that two things are the same in one way. The word <i>but</i> tells you that they are different.</p><p class="sub"><b>Watch:</b> In paragraph 4, I find the word <i>But</i>. Before it, phones send photos in a second. After it, people send emoji, too. So photos and emoji are different, and people use them together. I write: People can send photos, but they still send emoji, too. <span class="zh" lang="zh-Hans">both 说明两样东西在某一点上相同；but 说明它们不同。</span></p><p class="sub">Read paragraph 5 again. Complete the table (8–10).</p><table class="tt sa"><thead><tr><th></th><th>An artist</th><th>A designer</th></tr></thead><tbody><tr><td>What do they do?</td><td colspan="2">8. Both ____ something new and ____ it. (the same)</td></tr><tr><td>What question do they ask?</td><td>9. “What do I want to ____?”</td><td>10. “What does the ____ need?”</td></tr></tbody></table><p class="sub">11. Read paragraphs 2 and 3 again. Kurita made pictures for phone messages, in a square of twelve dots by twelve. Was he more like an artist or a designer? · 12. Now read paragraph 2 again.</p></div>',
  ytB:{html:'<p>Read paragraph 3. Write one sentence with <i>both</i> about the face and the heart.</p><p class="qh" id="qhBy"></p><label><input class="ytin" id="ytB" type="text" autocomplete="off" style="width:min(100%,520px)" aria-label="One sentence with both about the face and the heart"></label>',
-  hint:'读一读第 3 段：脸和心有哪一点是一样的？用 both 写一句话。',test:t=>/\bboth\b/.test(t)&&t.split(/\s+/).filter(Boolean).length>=4&&/\b(square|dots?|twelve|12|simple|tiny|small|shape|pictures?|kurita|created|made)\b/.test(t),why:'For example: Both had to be in a square of twelve dots by twelve. (Also good: Both were made of tiny dots.)',zwhy:'例如：Both had to be in a square of twelve dots by twelve.（两者都必须放在 12×12 个点的方格里。）',p:3,note:'Your turn (a sentence with both)'},
+  hint:'读一读第 3 段：脸和心有哪一点是一样的？用 both 写一句话。',open:true,test:t=>/\bboth\b/.test(t)&&t.split(/\s+/).filter(Boolean).length>=4&&/\b(square|dots?|twelve|12|simple|tiny|small|shape|pictures?|kurita|created|made)\b/.test(t),why:'For example: Both had to be in a square of twelve dots by twelve. (Also good: Both were made of tiny dots.)',zwhy:'例如：Both had to be in a square of twelve dots by twelve.（两者都必须放在 12×12 个点的方格里。）',p:3,note:'Your turn (a sentence with both)'},
  order:{why:'Mei picks up leaves in the park → she makes a frame from old wood → on the day of the show, an artist stops in front of the tiger → two men hang Mei’s picture in the museum.',zwhy:'先在公园捡叶子，然后用旧木头做画框，展览那天画家在老虎前停下，最后两个男人把画挂进博物馆。',p:2},
  story:[['Mei',/\bmei\b/],['leaves',/\b(leaves|leaf)\b/],['park',/\bpark\b/],['tiger',/\btiger\b/],['frame',/\bframe\b/],['show',/\bshow\b/],['museum',/\bmuseum\b/]],
  storyHint:['leaves','tiger','show','museum'],
@@ -846,6 +846,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -883,15 +885,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}

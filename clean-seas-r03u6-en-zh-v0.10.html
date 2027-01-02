@@ -658,7 +658,7 @@ const QUIZ={
   {q:'Why did the two men ask people on beaches to tell them about every duck?',zq:'两个人为什么请海滩上的人告诉他们每一只鸭子的情况？读一读第 3 段。',o:['to sell the ducks to people who collect them','to see which way the water carried the ducks','to count how many ducks the sun turned white'],a:1,p:3,why:'Their goal was to learn how the top of the ocean moves. Where the ducks went showed them which way the water went.',zwhy:'他们想弄清海面的水怎样流动，鸭子漂到哪里，就说明水往哪里流。'},
   {q:'Why does the writer tell us about shops in paragraph 5?',zq:'作者为什么在第 5 段写商店？',o:['to give an example of how people reduce plastic bags','to show that people like shopping','to explain why plastic is light'],a:0,p:5,why:'“Some shops reduce plastic bags: people must pay for them.” It is one example of how people reduce plastic.',zwhy:'商店让顾客付钱买袋子，是减少塑料袋的一个例子。'},
   {q:'Is this sentence true? “The ship reached the end of its journey after the storm.”',zq:'这句话对吗？找一找课文有没有说。',o:['True','False','The text does not say.'],a:2,p:1,why:'The text tells about the storm and the boxes, but it does not say where the ship went after that.',zwhy:'课文讲了暴风雨和箱子，但没有说船后来去了哪里。'},
-  {skill:1,w:true,q:'What is the table about?',pre:'',post:'',accept:t=>/(how long|time)/.test(t)&&/\bsea\b/.test(t),zq:'先读表格的标题。',p:4,why:'The title is “How long do things stay in the sea?”',zwhy:'表格的标题是“东西在海里能待多久？”'},
+  {skill:1,w:true,q:'What is the table about?',pre:'',post:'',open:true,accept:t=>/(how long|time)/.test(t)&&/\bsea\b/.test(t),zq:'先读表格的标题。',p:4,why:'The title is “How long do things stay in the sea?”',zwhy:'表格的标题是“东西在海里能待多久？”'},
   {skill:1,w:true,q:'How long does a plastic bottle stay in the sea?',pre:'',post:'',accept:t=>/\b450\b|four hundred (and )?fifty/.test(t),zq:'在左边一栏找到 a plastic bottle，再横着往右读。',p:4,why:'The row for “a plastic bottle” says 450 years.',zwhy:'a plastic bottle 那一行是 450 年。'},
   {skill:1,w:true,q:'Which thing in the table goes away first?',pre:'',post:'',accept:/^(a |the )?newspaper$/,zq:'比一比右边一栏的时间，哪个最短？',p:4,why:'A newspaper stays only about 6 weeks. That is the shortest time.',zwhy:'报纸只待大约 6 个星期，时间最短。'},
   {skill:1,w:true,q:'Which stays longer, a plastic bag or a metal can?',pre:'',post:'',accept:/^(a |the )?(metal )?can( for food)?$/,zq:'找到这两行，比一比它们的时间。',p:4,why:'A plastic bag stays about 20 years, and a metal can stays about 50 years.',zwhy:'塑料袋大约 20 年，金属罐大约 50 年。'},
@@ -678,7 +678,7 @@ const U={label:'Clean Seas',unitLabel:'Level 3 Unit 6',slug:'clean-seas',
   hint:'读一读第 5 段的第一句。',test:t=>/\bboard\b/.test(t),why:'Paragraph 5 says, “Before they went home, the team put up a board for people on the beach.”',zwhy:'第 5 段：回家前，队员们在海滩上立了一块牌子。',p:5},
  skillB:()=>'<div class="card skill"><h3>Reading skill: Read a table (1)</h3><p>A table shows facts in rows and columns. Read the title first. Then read the top row. It tells you what is in each column.</p><p class="sub"><b>Watch:</b> I find “an apple core” in the left column. I read across the row. It says “2 months.” So an apple core stays in the sea for about two months. <span class="zh" lang="zh-Hans">表格用横行和竖列来列出事实。先读标题，再读最上面一行，它告诉你每一列是什么。表格里的时间是科学家们估计的数字，没有人能确切知道。</span></p>'+TABLE6+'<p class="sub">Use the table. Answer the questions (8–12).</p></div>',
  ytB:{html:'<p>A girl says, “A fishing line in the sea goes away after one summer.” Use the table. Answer her in one sentence.</p><p class="qh" id="qhBy"></p><label><input class="ytin" id="ytB" type="text" autocomplete="off" style="width:min(100%,520px)" aria-label="Answer her in one sentence"></label>',
-  hint:'在表格里找到 a fishing line 那一行。',test:t=>/\b600\b|six hundred/.test(t),why:'No. The table says a fishing line stays in the sea for about 600 years.',zwhy:'不对。表格上说钓鱼线在海里大约能待 600 年。',p:4,note:'Your turn (the fishing line)'},
+  hint:'在表格里找到 a fishing line 那一行。',open:true,test:t=>/\b600\b|six hundred/.test(t),why:'No. The table says a fishing line stays in the sea for about 600 years.',zwhy:'不对。表格上说钓鱼线在海里大约能待 600 年。',p:4,note:'Your turn (the fishing line)'},
  order:{why:'Mei found a plastic bottle under her foot → Mei and Tao collected one heavy bag → the coach started a race with two teams → the team put up a board.',zwhy:'Mei 先在脚下发现塑料瓶，然后和 Tao 捡了一大袋，接着教练组织两队比赛，最后队员们立了一块牌子。',p:3},
  story:[['Mei',/\bmei\b/],['Tao',/\btao\b/],['coach',/\bcoach\b/],['beach',/\bbeach\b/],['bottle',/\bbottles?\b/],['race',/\brace\b/],['board',/\bboard\b/]],
  storyHint:['coach','bottle','race','board'],
@@ -848,6 +848,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -885,15 +887,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}

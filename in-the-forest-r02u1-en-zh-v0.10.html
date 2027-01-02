@@ -647,10 +647,10 @@ const U={label:'In the Forest',unitLabel:'Level 2 Unit 1',slug:'in-the-forest',
  orderWords:['first','next','then','last'],orderWKey:'then,last,first,next',
  skillA:()=>'<div class="card skill"><h3>Reading skill: Follow the order</h3><p>Four small words show the order in a story: <b>first</b>, <b>next</b>, <b>then</b>, <b>last</b>. Find these words. They show you each new part.</p><p class="sub"><b>Watch:</b> I read, “Next, they come to a small lake with white sand.” <i>Next</i> tells me this part comes after the walk under the trees. <span class="zh" lang="zh-Hans">first、next、then、last 这四个小词能告诉我们故事的先后顺序。找到它们，就能看出故事的每一个新部分。</span></p><p class="sub">Read the story again. Put the sentences in order. 1 = first. Then choose the order word from the story.</p></div>',
  ytAq:{html:'<p>What does Kai do at the very end of the story? Write one sentence.</p><p class="qh" id="qhAy"></p><label><input class="ytin" id="ytAq" type="text" autocomplete="off" style="width:min(100%,420px)" aria-label="What does Kai do at the very end? One sentence"></label>',
-  hint:'故事的最后 Kai 做了什么？读一读第 4 段的最后一句。',test:t=>/\bsits?\b.*\brock\b|\blooks?\b.*\b(town|it)\b/.test(t),why:'Paragraph 4 says, “Kai sits on a rock and looks at the town for a long time.”',zwhy:'第 4 段最后一句：Kai 坐在石头上，看着小镇看了很久。',p:4,part:'A'},
+  hint:'故事的最后 Kai 做了什么？读一读第 4 段的最后一句。',open:true,test:t=>/\bsits?\b.*\brock\b|\blooks?\b.*\b(town|it)\b/.test(t),why:'Paragraph 4 says, “Kai sits on a rock and looks at the town for a long time.”',zwhy:'第 4 段最后一句：Kai 坐在石头上，看着小镇看了很久。',p:4,part:'A'},
  skillB:()=>'<div class="card skill"><h3>Reading skill: Guess the word</h3><p>The next sentence often tells you about a new word. Look for <i>is</i>, <i>It is</i>, <i>They are</i>, <i>like</i>, or <i>for</i> in that sentence.</p><p class="sub"><i>The flower has tiny seeds. They are very, very small.</i> → <i>Tiny</i> means very small.</p><p class="sub"><b>Watch:</b> I do not know <i>seeds</i>. The text says, “Its seeds are very small and light. The wind takes them far.” So seeds are very small parts of the flower. They can go to new places. <span class="zh" lang="zh-Hans">下一句常常会告诉你生词的意思。在下一句里找一找 is、It is、They are、like 或 for。</span></p><p class="sub">Read the sentences. What does the blue word mean? Choose the answer.</p></div>',
  ytB:{html:'<p>“Today the flower grows by train <b>tracks</b> in many towns.” What are <i>train tracks</i> here? Look at <i>train</i> in the same sentence.</p><p class="qh" id="qhBy"></p><label><input class="ytin" id="ytB" type="text" autocomplete="off" style="width:min(100%,420px)" aria-label="What are train tracks here? A short answer"></label>',
-  hint:'看看同一句里的 train，想一想 tracks 和火车有什么关系。',test:t=>/\btrains?\b/.test(t)&&/\b(go|goes|run|runs|ride|on|for|where|place|way|road|lines?|metal|track|tracks|rail|rails)\b/.test(t)||/\b(tracks?|rails?|railways?|railroads?)\b/.test(t),why:'Train tracks are the places where the trains go: the long metal lines for trains.',zwhy:'train tracks 是火车走的铁轨。',p:5,note:'Your turn (train tracks)'},
+  hint:'看看同一句里的 train，想一想 tracks 和火车有什么关系。',open:true,test:t=>/\btrains?\b/.test(t)&&/\b(go|goes|run|runs|ride|on|for|where|place|way|road|lines?|metal|track|tracks|rail|rails)\b/.test(t)||/\b(tracks?|rails?|railways?|railroads?)\b/.test(t),why:'Train tracks are the places where the trains go: the long metal lines for trains.',zwhy:'train tracks 是火车走的铁轨。',p:5,note:'Your turn (train tracks)'},
  order:{why:'First, they walk under the tall trees → next, they come to a small lake → then, the class climbs the mountain → last, the class gets to the top.',zwhy:'首先在大树下走（first），接着来到小湖边（next），然后爬山（then），最后到了山顶（last）。',p:1},
  story:[['Kai',/\bkai\b/],['Tao',/\btao\b/],['Mei',/\bmei\b/],['forest',/\bforests?\b/],['lake',/\blakes?\b/],['mountain',/\bmountains?\b/],['rock',/\brocks?\b/]],
  storyHint:['forest','lake','mountain','rock'],
@@ -820,6 +820,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -857,15 +859,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}

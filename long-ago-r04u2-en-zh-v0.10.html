@@ -674,10 +674,10 @@ const QCARD='<style>.tt.tl td,.tt.tl th{text-align:left}</style><table class="tt
 const U={label:'Long Ago',unitLabel:'Level 4 Unit 2',slug:'long-ago',
  skillA:()=>'<div class="card skill"><h3>Reading skill: Main idea and details</h3><p>In a story about the past, the details often answer five questions: <i>Who? When? Where? What happened? Why?</i></p><p class="sub"><b>Watch:</b> I ask the questions about paragraph 1. Who? Mei’s class and a guide. When? One spring day. Where? At the gate of an old palace. What happened? The guide asked them to be polite. So I write: One spring day, a guide met Mei’s class at the palace gate. <span class="zh" lang="zh-Hans">讲过去的故事时，细节常常回答五个问题：谁？什么时候？在哪里？发生了什么？为什么？</span></p>'+QCARD+'<p class="sub">Read the guide’s story in paragraph 2 again. Write the details (8–11). Then answer 12.</p></div>',
  ytAq:{html:'<p>Read paragraph 5. What did Tao buy, and where did he buy it? Write one sentence.</p><p class="qh" id="qhAy"></p><label><input class="ytin" id="ytAq" type="text" autocomplete="off" style="width:min(100%,520px)" aria-label="One sentence: what Tao bought and where"></label>',
-  hint:'读第 5 段的最后一句：Tao 买了什么？在哪里买的？两样都要写。',test:t=>/book/.test(t)&&/shop/.test(t),why:'Paragraph 5 says, “in the palace shop he bought a book about the king, the queen, and the war.” For example: He bought a book about the king, the queen, and the war in the palace shop. (also: He bought a history book in the palace shop.)',zwhy:'第 5 段：他在宫殿的商店里买了一本讲国王、王后和战争的书。',p:5,part:'A'},
+  hint:'读第 5 段的最后一句：Tao 买了什么？在哪里买的？两样都要写。',open:true,test:t=>/book/.test(t)&&/shop/.test(t),why:'Paragraph 5 says, “in the palace shop he bought a book about the king, the queen, and the war.” For example: He bought a book about the king, the queen, and the war in the palace shop. (also: He bought a history book in the palace shop.)',zwhy:'第 5 段：他在宫殿的商店里买了一本讲国王、王后和战争的书。',p:5,part:'A'},
  skillB:()=>'<div class="card skill"><h3>Reading skill: Read a table</h3><p>Scientists write down what they find in a table. In this table, each row is one layer of the ground. In the ground, the deepest things are usually the oldest.</p><p class="sub"><b>Watch:</b> I read down the “How deep?” column first. It goes 0 to 1 meter, 1 to 2 meters, and on down. Each layer is one meter thick. So I know that each row is one meter deeper than the row above it. <span class="zh" lang="zh-Hans">科学家把发现的东西写在表格里。这张表的每一行是地下的一层。在地下，越深的东西通常越古老。</span></p>'+TABLE+'<p class="sub">Use the table. Answer the questions (8–12).</p></div>',
  ytB:{html:'<p>Write one sentence with <i>but</i> about the ages of layer 1 and layer 4.</p><p class="qh" id="qhBy"></p><label><input class="ytin" id="ytB" type="text" autocomplete="off" style="width:min(100%,520px)" aria-label="One sentence with but about layer 1 and layer 4"></label>',
-  hint:'先看第 1 层的 Age，再看第 4 层的 Age，用 but 把两句连起来。',test:t=>/\bbut\b/.test(t)&&/(layer 1|layer one|first layer)/.test(t)&&/(layer 4|layer four|last layer|oldest layer)/.test(t),why:'Layer 1 is about 100 years old, but layer 4 is about 5,000 years old. (also: Layer 1 is young, but layer 4 is very old.)',zwhy:'第 1 层大约 100 年，而第 4 层大约 5000 年。',p:0,note:'Your turn (but)'},
+  hint:'先看第 1 层的 Age，再看第 4 层的 Age，用 but 把两句连起来。',open:true,test:t=>/\bbut\b/.test(t)&&/(layer 1|layer one|first layer)/.test(t)&&/(layer 4|layer four|last layer|oldest layer)/.test(t),why:'Layer 1 is about 100 years old, but layer 4 is about 5,000 years old. (also: Layer 1 is young, but layer 4 is very old.)',zwhy:'第 1 层大约 100 年，而第 4 层大约 5000 年。',p:0,note:'Your turn (but)'},
  order:{why:'A guide meets the class at the gate → the guide tells the story of the lost crown → Tao sees something yellow in a nest → Tao buys a book in the palace shop.',zwhy:'导游在门口迎接大家，然后讲了王冠丢失的故事，接着 Tao 看到鸟窝里有黄色的东西，最后他在商店里买了一本书。',p:1},
  story:[['Mei',/\bmei\b/],['Tao',/\btao\b/],['palace',/\bpalace\b/],['guide',/\bguide\b/],['crown',/\bcrown\b/],['queen',/\bqueen\b/],['nest',/\bnest\b/]],
  storyHint:['palace','crown','nest','book'],
@@ -847,6 +847,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -884,15 +886,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}

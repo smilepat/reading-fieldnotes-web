@@ -679,7 +679,7 @@ const U={label:'Great Mistakes',unitLabel:'Level 4 Unit 5',slug:'great-mistakes'
   hint:'第 1 段里，哪一句是作者的想法，别人可能不同意？想一想比赛的任务难不难。',test:t=>/\bsimple\b/.test(t)||/good at art/.test(t),why:'“The job was simple.” Some people may think the job was hard, so it is an opinion. (also: “Mei was good at art.”)',zwhy:'“任务很简单”是一种看法，有人可能觉得很难。（也可以写：Mei was good at art.）',p:1,part:'A'},
  skillB:()=>'<div class="card skill"><h3>Reading skill: Make a chart</h3><p>When a text tells you about things that happened in different years, put them on a time chart. Write the year and what happened, in order.</p><p class="sub"><b>Watch:</b> Paragraph 2 has no year in it, but it still gives a time. It tells me that Spencer’s company made its parts during World War II. The chocolate story happened in 1945, when he was already at work there. So his work for the company started first. I put “during World War II: Spencer’s work for his company” at the top of my chart, before 1945. <span class="zh" lang="zh-Hans">短文讲到不同年份发生的事情时，可以把它们放进时间表：按顺序写下年份和发生的事。</span></p><p class="sub">Complete the chart with words and numbers from the text (8–12). Then answer 13.</p><table class="tt sa"><thead><tr><th>Year</th><th>What happened</th></tr></thead><tbody><tr><td>1945</td><td>Spencer’s chocolate got warm and sticky near a working 8. ________ machine.</td></tr><tr><td>1945</td><td>He tried corn, and then a similar experiment with an 9. ________.</td></tr><tr><td>10. ________</td><td>The company developed the first microwave oven. Only big kitchens bought it.</td></tr><tr><td>1967</td><td>The company developed a 11. ________ microwave for home kitchens.</td></tr><tr><td>12. ________</td><td>In another laboratory, an inventor tried to make a strong glue.</td></tr></tbody></table></div>',
  ytB:{html:'<p>Paragraph 5 says “years later” for the glue. Where does the sticky note go on your chart: before 1968 or after 1968? Why?</p><p class="qh" id="qhBy"></p><label><input class="ytin" id="ytB" type="text" autocomplete="off" style="width:min(100%,520px)" aria-label="Before or after 1968, and why"></label>',
-  hint:'读第 5 段：便利贴是在做胶水的同一年，还是以后？找一找表示时间的词。',test:t=>/\bafter\b/.test(t)&&!/\bbefore 1968\b/.test(t),why:'After 1968, because the text says “years later.” (Also: at the end of the chart, after the weak glue.)',zwhy:'在 1968 年以后，因为课文说 years later（多年以后）。',p:5,note:'Your turn (sticky notes)'},
+  hint:'读第 5 段：便利贴是在做胶水的同一年，还是以后？找一找表示时间的词。',open:true,test:t=>/\bafter\b/.test(t)&&!/\bbefore 1968\b/.test(t),why:'After 1968, because the text says “years later.” (Also: at the end of the chart, after the weak glue.)',zwhy:'在 1968 年以后，因为课文说 years later（多年以后）。',p:5,note:'Your turn (sticky notes)'},
  order:{why:'Mei’s first tower falls over → her father tells her to look at the facts → she rolls the paper into sticks and makes shapes with three sides → she wins the gold prize.',zwhy:'第一座塔倒了 → 爸爸让她看事实 → 她把纸卷成小棍、做成三条边的形状 → 她赢得了金奖。',p:2},
  story:[['Mei',/\bmei\b/],['tower',/\btowers?\b/],['father',/\b(father|dad)\b/],['book',/\bbooks?\b/],['attempt',/\battempts?\b/],['paper',/\b(paper|newspapers?|sticks?)\b/],['prize',/\b(prize|crown|won|win)\b/]],
  storyHint:['tower','attempt','paper','prize'],
@@ -849,6 +849,8 @@ document.querySelectorAll('details.tr').forEach(d=>d.addEventListener('toggle',(
 function evidence(P,p){setPart(P);show(2);drawEcho();document.querySelectorAll('.para').forEach(e=>e.classList.remove('hl'));const e=$('p'+P+p);e.classList.add('hl');e.scrollIntoView({block:'center'});}
 
 /* ---- 4 check: questions and choices in English; one Chinese hint per question on request ---- */
+/* open:true (on a write item, U.ytAq or U.ytB) = the student writes in their own words, and the check only looks for key words.
+   A good answer then says "Good. Compare your answer with this one.", not "Yes." The score does not change. */
 /* question kinds: choice (q.o + q.a, letters A-D) or write (q.w:true + q.accept = RegExp or function on the lower-case answer; q.pre / q.post around the line) */
 const qAcc=(q,v)=>{const t=String(v||'').trim().toLowerCase().replace(/[’]/g,"'").replace(/[.!?]+$/,'');return typeof q.accept==='function'?q.accept(t):q.accept.test(t);};
 function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3><p class="qh" id="qh'+P+i+'"></p>';
@@ -886,15 +888,15 @@ document.querySelectorAll('#quizA input[type=radio],#quizB input[type=radio]').f
 ORDER.forEach((o,i)=>$('o'+i).onchange=e=>{S.order[i]=e.target.value;save();});
 if(U.orderWords)ORDER.forEach((o,i)=>$('ow'+i).onchange=e=>{S.orderW[i]=e.target.value;save();});
 $('ytB').value=S.B.yt||'';$('ytB').oninput=e=>{S.B.yt=e.target.value;save();};
-function result(id,ok,answered,en,zh,P,p){const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
- r.innerHTML=(ok?'Yes. ':answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
+function result(id,ok,answered,en,zh,P,p,open){if(ok&&open)zh='写得好！和这个答案比一比。'+(zh||'');const r=$(id);r.className='res'+(ok?'':' no');r.style.display='block';
+ r.innerHTML=(ok?(open?'<b>Good. Compare your answer with this one.</b> ':'Yes. '):answered?(p?'Not yet. Look at the text again. ':'Not yet. Read the rule above again. '):'No answer yet. ')+(ok?en+z(zh):'')+(p?'<button type="button">Read paragraph '+p+' →</button>':'');if(p)r.querySelector('button').onclick=()=>evidence(P,p);}
 function showResults(P,scroll){const st=S[P];let score=0,answered=0;const total=totalOf(P);
- QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p);});
+ QUIZ[P].forEach((q,i)=>{const a=st.quiz[i],has=q.w?String(a||'').trim()!=='':a!==undefined&&a!==null;if(has)answered++;const ok=has&&(q.w?qAcc(q,a):a===q.a);if(ok)score++;result('r'+P+i,ok,has,q.why,q.zwhy,q.part||P,q.p,q.open);});
  if(P===OP){const full=ORDER.every((_,i)=>S.order[i])&&(!U.orderWords||S.orderW.every(Boolean));if(full)answered++;const ok=S.order.slice(0,ORDER.length).join(',')===ORDER_KEY&&(!U.orderWords||S.orderW.join(',')===U.orderWKey);if(ok)score++;
   result('rAo',ok,full,U.order.why,U.order.zwhy,OP,U.order.p);}
  if(P==='A'){
-   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p);}}
- if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p);}
+   if(U.ytAq){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytAq.test(t))score++;result('rAy',U.ytAq.test(t),!!t,U.ytAq.why,U.ytAq.zwhy,U.ytAq.part||'A',U.ytAq.p,U.ytAq.open);}}
+ if(P==='B'){const t=(st.yt||'').trim().toLowerCase();if(t)answered++;if(t&&U.ytB.test(t))score++;result('rBy',U.ytB.test(t),!!t,U.ytB.why,U.ytB.zwhy,U.ytB.part||'B',U.ytB.p,U.ytB.open);}
  if(answered>0)st.checked=true;if(answered===total)st.tr=true;st.score=score;save();drawTr(P);
  $('score'+P).innerHTML='<div class="scorebox"><strong>'+score+' / '+total+'</strong> right · '+answered+' / '+total+' answered'+(answered===total?'<br>The Chinese for each paragraph of Read '+P+' is now open in step 3.':'')+'</div>';
  if(scroll)$('score'+P).scrollIntoView({block:'center'});}
