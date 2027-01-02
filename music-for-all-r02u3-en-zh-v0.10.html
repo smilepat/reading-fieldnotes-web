@@ -697,7 +697,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));storageOk=true;}
  marks();}
 function zhUsed(key){if(!S.zhLog.includes(key)){S.zhLog.push(key);save();}}
 let cur=0;
-const totalOf=P=>QUIZ[P].length+(P===(U.orderPart==='B'?'B':'A')?1:0)+(P==='A'?(U.ytAq?1:0):1);   // questions + order (in Check A, or Check B when U.orderPart:'B') + Your turn   // questions + order (A) + Your turn (A if in Check A, B)
+const totalOf=P=>QUIZ[P].length+(!U.noOrder&&P===(U.orderPart==='B'?'B':'A')?1:0)+(P==='A'?(U.ytAq?1:0):1);   // questions + order (in Check A, or Check B when U.orderPart:'B') + Your turn   // questions + order (A) + Your turn (A if in Check A, B)
 
 /* ---- trace: a step is marked only when the learner left work in it ---- */
 function builtSentence(i){const b=BUILD[i],picks=S.build[i]||[];if(picks.length<b.slots.length||picks.some(v=>v===null||v===undefined))return null;return b.base+b.slots.map((s,j)=>s.o[picks[j]][0]).join('')+'.';}
@@ -828,8 +828,9 @@ function qHtml(P,q,i){const head='<div class="card q"><h3>'+(i+1)+'. '+q.q+'</h3
    U.orderSkill:true = the order question IS the book's Skill A (it then comes right after the card). */
 /* U.orderPart:'B' (Book 2 units where Follow the Order is Skill B): the order question goes in Check B right after U.skillB(),
    counts in the B score, and is printed in the Read B part of the worksheet. Default = 'A' (Book 1 and the rest). */
-const OP=U.orderPart==='B'?'B':'A',ORD_A=OP==='A';
-const ORDER_HTML='<div class="card q"><h3>'+(QUIZ[OP].filter(q=>!q.skill).length+(ORD_A?QUIZ.A.filter(q=>q.skill).length:0)+1)+'. '+(U.orderQ||'Put the events in order.')+'</h3><p class="sub">1 = first. Use each number once. <span class="zh" lang="zh-Hans">1 表示最先发生，每个数字只用一次。</span></p>'+ORDER.map((o,i)=>'<label class="orderline"><select id="o'+i+'" aria-label="Order of: '+o.replace(/"/g,'')+'"><option value="">–</option>'+ORDER.map((_,k)=>k+1).map(n=>'<option'+(S.order[i]==n?' selected':'')+'>'+n+'</option>').join('')+'</select><span>'+o+'</span>'+(U.orderWords?' <select class="ow" id="ow'+i+'" aria-label="Order word for: '+o.replace(/"/g,'')+'"><option value="">– word –</option>'+U.orderWords.map(w=>'<option'+(S.orderW[i]===w?' selected':'')+'>'+w+'</option>').join('')+'</select>':'')+'</label>').join('')+'<div class="res" id="rAo"></div></div>';   // U.orderWords (Book 2 Follow the Order): also choose the order word from the story for each line, key U.orderWKey
+/* U.noOrder:true (5-6): no order question on the page or the worksheet, because the book's Skill already has one. ORDER is then []. */
+const OP=U.noOrder?'':U.orderPart==='B'?'B':'A',ORD_A=OP==='A';
+const ORDER_HTML=!OP?'':'<div class="card q"><h3>'+(QUIZ[OP].filter(q=>!q.skill).length+(ORD_A?QUIZ.A.filter(q=>q.skill).length:0)+1)+'. '+(U.orderQ||'Put the events in order.')+'</h3><p class="sub">1 = first. Use each number once. <span class="zh" lang="zh-Hans">1 表示最先发生，每个数字只用一次。</span></p>'+ORDER.map((o,i)=>'<label class="orderline"><select id="o'+i+'" aria-label="Order of: '+o.replace(/"/g,'')+'"><option value="">–</option>'+ORDER.map((_,k)=>k+1).map(n=>'<option'+(S.order[i]==n?' selected':'')+'>'+n+'</option>').join('')+'</select><span>'+o+'</span>'+(U.orderWords?' <select class="ow" id="ow'+i+'" aria-label="Order word for: '+o.replace(/"/g,'')+'"><option value="">– word –</option>'+U.orderWords.map(w=>'<option'+(S.orderW[i]===w?' selected':'')+'>'+w+'</option>').join('')+'</select>':'')+'</label>').join('')+'<div class="res" id="rAo"></div></div>';   // U.orderWords (Book 2 Follow the Order): also choose the order word from the story for each line, key U.orderWKey
 const YTAQ_HTML=U.ytAq?'<div class="card q"><h3>Your turn</h3>'+U.ytAq.html+'<div class="res" id="rAy"></div></div>':'';
 $('quizA').innerHTML=QUIZ.A.filter(q=>!q.skill).map((q,i)=>qHtml('A',q,i)).join('')
  +(U.skillA?U.skillA():'')
@@ -990,7 +991,7 @@ function drawWP(){if(!$('wpCard'))return;let ok=0,done=0,all=0;
  +'<h3>2 Read.</h3>'+read('B')+(W.readBNote||'')
  +'<h3>3 Check. Circle A, B or C.</h3>'+qs(QUIZ.B.filter(q=>!q.skill),1)
  +W.skillB({qs,L})
- +(ORD_A?'':keep(W.orderBHead)+'<div class="ws-q"><p>'+(U.orderQ||'Put the events in order.')+' Write '+ORDER.map((_,k)=>k+1).join(', ')+'. (1 = first)</p>'+ORDER.map(o=>'<p class="ws-ord">____ '+o+(U.orderWords?' &nbsp;(______________)':'')+'</p>').join('')+'</div>')
+ +(OP!=='B'?'':keep(W.orderBHead)+'<div class="ws-q"><p>'+(U.orderQ||'Put the events in order.')+' Write '+ORDER.map((_,k)=>k+1).join(', ')+'. (1 = first)</p>'+ORDER.map(o=>'<p class="ws-ord">____ '+o+(U.orderWords?' &nbsp;(______________)':'')+'</p>').join('')+'</div>')
  +'<div class="ws-q"><p><b>Your turn.</b> '+W.ytB+'</p></div>'
  +'<div class="ws-q"><h3>Think and talk</h3>'+W.talkB+L(W.talkBLines)+'</div></div>'
  +(WP&&WP.A?'<div class="ws-part ws-wpall" data-part="W"><div class="ws-head"><b>'+U.label+' · Word practice</b><span>Name ________________ &nbsp; Date __________</span></div>'
